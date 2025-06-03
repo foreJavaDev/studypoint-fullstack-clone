@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Boiler Maker Trade N2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+        
+        .course-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .course-header h1 {
+            margin: 10px 0;
+            font-size: 1.8rem;
+        }
+        
+        .course-header span {
+            font-weight: bold;
+            color: #ffd700;
+        }
+        
+        .totalPrice {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .description {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .buy-full-course-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.3);
+        }
+        
+        .buy-full-course-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,107,107,0.4);
+        }
+        
+        .gallery-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #333;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .gallery-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .video-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 0 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .video-item {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .video-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .video-frame {
+            position: relative;
+            cursor: pointer;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #000;
+        }
+        
+        .video-frame::before {
+            content: '▶';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            color: white;
+            z-index: 2;
+            opacity: 0;
+            transition: all 0.3s ease;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+        }
+        
+        .video-frame:hover::before {
+            opacity: 1;
+        }
+        
+        .video-frame:hover video {
+            opacity: 0.7;
+        }
+        
+        .video-frame video {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .video-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .video-title {
+            margin-top: 15px;
+            text-align: center;
+        }
+        
+        .video-title p {
+            font-weight: bold;
+            color: #333;
+            font-size: 1.1rem;
+            margin: 0;
+            padding: 10px;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            font-size: 1.2rem;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .video-container {
+                grid-template-columns: 1fr;
+                padding: 0 15px;
+            }
+            
+            .course-header {
+                padding: 20px 15px;
+            }
+            
+            .gallery-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Course Header -->
+    <div class="course-header">
+        <h1>Course Name: <span th:text="${courseName}">Loading...</span></h1>
+        <h1>Level: <span th:text="${level}">Loading...</span></h1>
+        
+        <div class="totalPrice">
+            <h3>Total Course Price: <span th:text="${coursePrice}">R 0.00</span></h3>
+        </div>
+        <div class="description">
+            <h3>Premium Plan Activated</h3>
+            <h3>(All course materials unlocked)</h3>
+            <button class="buy-full-course-btn">Select Plan</button>
+        </div>
+    </div>
+
+    <!-- Video Gallery -->
+    <h1 class="gallery-title">Video Gallery</h1>
+    <div class="video-container">
+        <div class="video-item" th:each="video : ${videos}">
+            
+            <div class="video-frame">
+                <a href="#" 
+                   class="video-link"
+                   th:attr="data-filename=${video.fileName}, data-course=${courseName}, data-level=${level}">
+                    <video preload="metadata" muted>
+                        <source th:src="@{/stream/paid/video/{fileName}(fileName=${video.fileName})}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </a>
+            </div>
+            
+            <!-- Video Title -->
+            <div class="video-title">
+                <p th:text="${video.fileName}">Video Title</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        // Function to handle video streaming
+        function passCourseDetails(fileName, courseName, level) {
+            console.log('=== Video Click Handler ===');
+            console.log('File Name:', fileName);
+            console.log('Course Name:', courseName);
+            console.log('Level:', level);
+            
+            // Validate parameters
+            if (!fileName || !courseName || !level) {
+                console.error('Missing required parameters:', {fileName, courseName, level});
+                alert('Error: Missing video information. Please refresh the page and try again.');
+                return false;
+            }
+            
+            // URL encode parameters to handle special characters
+            const encodedFileName = encodeURIComponent(fileName);
+            const encodedCourseName = encodeURIComponent(courseName);
+            const encodedLevel = encodeURIComponent(level);
+
+            // Construct the video streaming URL
+            const videoUrl = `/student/stream/paid/video?fileName=${encodedFileName}&courseName=${encodedCourseName}&level=${encodedLevel}`;
+            
+            console.log('Generated URL:', videoUrl);
+            console.log('Redirecting to video stream...');
+            
+            // Show loading message
+            document.body.style.cursor = 'wait';
+            
+            // Redirect to the stream URL
+            try {
+                window.location.href = videoUrl;
+            } catch (error) {
+                console.error('Error redirecting to video:', error);
+                alert('Error loading video. Please try again.');
+                document.body.style.cursor = 'default';
+            }
+
+            return false;
+        }
+
+        // Enhanced error handling and debugging
+        function handleVideoError(error, context) {
+            console.error(`Video Error [${context}]:`, error);
+            document.body.style.cursor = 'default';
+        }
+
+        // Document ready function to handle clicks
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('=== Page Loaded - Setting up video handlers ===');
+            
+            const videoLinks = document.querySelectorAll('.video-link');
+            console.log(`Found ${videoLinks.length} video links`);
+            
+            videoLinks.forEach(function(link, index) {
+                console.log(`Setting up handler for video ${index + 1}`);
+                
+                // Log data attributes for debugging
+                const fileName = link.dataset.filename;
+                const courseName = link.dataset.course;
+                const level = link.dataset.level;
+                
+                console.log(`Video ${index + 1} data:`, {fileName, courseName, level});
+                
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log(`Video ${index + 1} clicked`);
+                    
+                    // Get fresh data from attributes
+                    const currentFileName = this.dataset.filename;
+                    const currentCourseName = this.dataset.course;
+                    const currentLevel = this.dataset.level;
+                    
+                    console.log('Current click data:', {
+                        currentFileName, 
+                        currentCourseName, 
+                        currentLevel
+                    });
+                    
+                    // Call the streaming function
+                    passCourseDetails(currentFileName, currentCourseName, currentLevel);
+                });
+                
+                // Optional: Add hover effects
+                link.addEventListener('mouseenter', function() {
+                    console.log(`Hovering over: ${this.dataset.filename}`);
+                });
+            });
+            
+            console.log('=== Video handlers setup complete ===');
+        });
+
+        // Global error handler
+        window.addEventListener('error', function(e) {
+            handleVideoError(e.error, 'Global');
+        });
+
+        // Handle page unload
+        window.addEventListener('beforeunload', function() {
+            document.body.style.cursor = 'default';
+        });
+    </script>
+
+</body>
+</html>

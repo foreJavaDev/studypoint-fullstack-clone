@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Page</title>
+    <link rel="stylesheet" th:href="@{/css/StudentPage.CSS}">
+    <style>
+        #homeDiv {
+                background-image: url('/images/content/hexagon-mobile.png');
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: cover;
+                display: flex;
+                width: 100%;
+                height: 100%; /* Ensure it takes full height */
+            }
+
+            .NatedEng-body {
+            display: none;
+            font-family: Arial, sans-serif;
+            background-image: url('/images/content/hexagon-mobile.png');
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: cover;
+                /* display: flex; */
+                width: 100%;
+                height: 100%; /* Ensure it takes full height */
+        }
+
+        .NatedEng-body .NatedUniContainer{
+            display: flex;
+            flex-direction: column;
+        }
+
+        .NatedUniContainer div{
+            display: flex;
+        }
+
+        .NatedEng-body, .UniversityEng-Body {
+            display: none;
+        }
+
+        .NatedEng-body.active, .UniversityEng-Body.active {
+            display: block;
+        }
+        .NatedEng-header {
+            width: 100%;
+            display: inline-flex;
+            justify-content: center;
+            color: white;
+            padding: 1em;
+        }
+        .NatedEng-header h1 {
+            font-size: 2em;
+            text-align: center;
+        }
+
+        .NatedEng-sidebar {
+            display: flex;
+            flex-direction: column;
+            color: white;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .NatedEng-sidebar div{
+            display: inline-flex;
+            justify-content: center;  
+        }
+        .NatedEng-sidebar div h1{
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .NatedEng-sidebar .NatedEng-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .NatedEng-sidebar .NatedEng-menu-item {
+            display: flex;
+            flex-direction: column;
+            background: rgb(1, 17, 43);
+            color: white;
+            border: 2px solid yellow;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .NatedEng-sidebar .NatedEng-menu-item:hover {
+            background: linear-gradient(135deg, #1a76ac, #ADD8E6, #1a76ac, #FFEB3B);
+            color: black;
+        }
+
+        .NatedEng-sidebar .NatedEng-dropdown {
+            display: none;
+            flex-direction: column;
+            background: rgb(20, 9, 68);
+            border: 2px solid white;
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .NatedEng-sidebar .NatedEng-menu-item:hover .NatedEng-dropdown {
+            display: flex;
+        }
+
+        .NatedEng-sidebar .NatedEng-dropdown a {
+            text-decoration: none;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .NatedEng-sidebar .NatedEng-dropdown a:hover {
+            background-color: rgb(42, 107, 182);
+        }
+
+        .NatedEng-content {
+            padding: .5rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            box-sizing: border-box;
+            /* height: calc(100% - 100px); */
+            /* overflow-y: auto; */
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+        }
+
+        .NatedEng-content section {
+            padding: 1%;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .NatedEng-content .NatedEng-menu {
+            display: flex;
+            justify-content:space-between;
+            gap: 1rem;
+        }
+
+        .NatedEng-content .NatedEng-menu-item {
+            background: rgb(20, 9, 68);
+            display: flex;
+            flex-direction: column;
+            height: fit-content;
+            color: white;
+            border: 2px solid white;
+            border-radius: 10px;
+            padding: 20px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+            width: 150px;
+        }
+
+        .NatedEng-content .NatedEng-menu-item:hover {
+            /* background: rgb(146, 151, 116); */
+            background: linear-gradient(135deg, #1a76ac, #ADD8E6, #1a76ac, #FFEB3B);
+            color: rgb(0, 0, 0);
+        }
+
+        .NatedEng-content .NatedEng-menu-item span {
+            display: block;
+            text-align: center;
+            font-size: 1.2em;
+        }
+
+        .NatedEng-content .NatedEng-dropdown {
+            display: none;
+            flex-direction: column;
+            border: 2px solid rgb(255, 255, 255);
+            /* background: transparent; */
+            background: rgb(20, 9, 68);
+            border-radius: 10px;
+            /* top: 10%;
+            position: relative;
+            left: 0;
+            right: 0; */
+            padding: .1rem;
+            /*z-index: 1; */
+        }
+
+        .NatedEng-content .NatedEng-menu-item:hover .NatedEng-dropdown,
+        .NatedEng-content .NatedEng-menu-item:focus-within .NatedEng-dropdown {
+            display: flex;
+        }
+
+        .NatedEng-content .NatedEng-dropdown a {
+            text-decoration: none;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        @media (max-width: 768px){
+                .NatedEng-sidebar {
+                display: flex;
+                color: white;
+                padding: 20px;
+                box-sizing: border-box;
+            }
+
+            .NatedUniContainer div{
+            display: flex;
+            flex-direction: column;
+        }
+
+        .NatedEng-content {
+            padding: .5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+            /* height: calc(100% - 100px); */
+            /* overflow-y: auto; */
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+        }
+
+        .NatedEng-content section {
+            padding: 7%;
+            display: flex;
+            gap: 3rem;
+            flex-direction: column;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        /* .NatedEng-content #NatedEng-fitting-machining div{
+            display: inline-flex;
+            justify-content: center;
+            width: 100%;
+        } */
+
+        .NatedEng-content .NatedEng-menu {
+            display: flex;
+            justify-content:space-between;
+            gap: 1rem;
+        }
+
+        .NatedEng-content .NatedEng-menu-item {
+            background: rgb(20, 9, 68);
+            display: flex;
+            flex-direction: column;
+            height: fit-content;
+            color: white;
+            border: 2px solid white;
+            border-radius: 10px;
+            padding: 20px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+            width: 150px;
+            }
+
+            #shareTestimonialsDiv div {
+                height: 70%;
+            }
+
+            #shareTestimonialsDiv .textarea-container {
+                min-height: 200px;
+            }
+
+            #shareTestimonialsDiv textarea{
+                height: 100%;
+            }
+
+            #shareTestimonialsDiv .formSubmit{
+                height: 1.5rem;
+                background-color: rgb(44, 37, 27);
+            }
+        }
+
+        .NatedEng-content .NatedEng-dropdown a:hover {
+            background-color: rgb(42, 107, 182);
+        }
+
+        /* Specific Background Images for Sections */
+        #NatedEng-fitting-machining {
+            background-image: url('fitting-turning-majuba-tvet-college-2-1280x630-1.webp');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            color: rgb(255, 255, 255);
+            width: fit-content;
+            height: fit-content;
+        }
+        #NatedEng-diesel-trade {
+            background-image: url('diesiel.webp');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            color: rgb(255, 255, 255);
+            width: fit-content;
+            height: fit-content;
+        }
+        #NatedEng-motor-trade {
+            background-image: url('motor.webp');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            color: white;
+            width: fit-content;
+            height: fit-content;
+        }
+        #NatedEng-mechanical-engineering {
+            background-image: url('Mechanical.webp');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            color: black;
+            width: fit-content;
+            height: fit-content;
+        }
+        #NatedEng-boilermaker-trade {
+            background-image: url('boiler3.webp');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            color: white;
+            width: fit-content;
+            height: fit-content;
+        }
+
+
+
+        /* freee tutorials section */
+
+        /* Ensure the sections cover the full height and are scrollable */
+            #freeTutorialsDiv,
+            #liveCoursesDiv,
+            #liabraryDiv,
+            #myPaymentsDiv,
+            #shareTestimonialsDiv {
+                display: none;
+                flex-direction: column;
+                height: 100%;
+                background: linear-gradient(135deg, rgb(1, 17, 43), rgb(1, 17, 43));
+                border-radius: 1rem;
+                overflow-y: auto; /* Make the content scrollable */
+            }
+
+            #freeTutorialsDiv.active,
+            #liveCoursesDiv.active,
+            #liabraryDiv.active,
+            #myPaymentsDiv.active,
+            #shareTestimonialsDiv.active {
+                display: flex;
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            /* Style for the free tutorials section */
+           /* Style for the free tutorials section */
+			#freeTutorialsDiv div {
+			    padding: 1rem;
+			    display: flex;
+			   	flex-direction: column
+			}
+			
+			.free-access-descri {
+			    display: flex;
+			    align-items: center;
+			    border-radius: 10px;
+			}
+			
+			.free-access-descri .txt h3 {
+			    color: orange;
+			    margin: 0;
+			}
+			
+			/* Video container styles */
+			/* Video container styles */
+.video-container-main {
+    padding: 1rem;
+    background-color: #0097b2;
+    border-radius: 10px;
+}
+
+.video-container {
+   display:flex;
+   flex-wrap:wrap;
+    gap: 20px;
+    justify-items: center; /* Center items horizontally */
+}
+
+.video-item {
+    width: 320px; /* Fixed width matching video size */
+    text-align: center;
+    background-color: #0097b2;
+    padding: 0.5rem;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.video-item:hover {
+    transform: scale(1.02);
+}
+
+.video-frame {
+    position: relative;
+    width: 100%;
+    height: 180px; /* Fixed height matching video aspect ratio */
+}
+
+.video-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Maintain aspect ratio */
+    border-radius: 8px;
+    background: #000; /* Black background for letterboxing */
+}
+
+.video-title {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: white;
+    padding: 0 0.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.video-item .freeIcon {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    width: 2rem;
+    height: 2rem;
+    background-image: url("/images/icons/free.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 2;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .video-container {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+    .video-item {
+        width: 280px;
+    }
+}
+
+             /* Style for the library section */
+             #liabraryDiv div {
+                padding: 1rem;
+                display: flex;
+                flex-direction: column;
+                color: #fff;
+                gap: 1rem;
+            }
+
+            /* Book-specific styles */
+            .book-container-main {
+                background-color: #0097b2;
+                border-radius: 10px;
+                padding: 1rem;
+            }
+
+            .book-container {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 20px;
+            }
+
+            .book-item {
+                background-color: #007a99;
+                border-radius: 10px;
+                padding: 1rem;
+                position: relative;
+                transition: transform 0.3s ease;
+            }
+
+            .book-viewer-container {
+              
+                overflow: hidden;
+                border-radius: 8px;
+                background: #f5f5f5;
+                margin-bottom: 1rem;
+                position: relative;
+            }
+
+            .book-viewer {
+                width: 100%;
+                height: 100%;
+                border: none;
+                pointer-events: auto;
+            }
+
+            .book-info {
+                color: white;
+                padding: 0 0.5rem;
+            }
+
+            .course-name {
+                font-size: 0.9rem;
+                opacity: 0.9;
+                margin-top: 0.3rem;
+            }
+
+            .no-download-note {
+                font-size: 0.7rem;
+                color: #ffcc00;
+                margin-top: 0.5rem;
+                font-style: italic;
+            }
+
+            /* Disable right-click menu */
+            .book-viewer-container {
+                user-select: none;
+                -webkit-user-select: none;
+            }
+
+            /* Style for the library section */
+            #liveCouresDiv div {
+                padding: 1rem;
+                display: flex;
+                flex-direction: column;
+                color: #fff;
+                gap: 1rem;
+            }
+
+            /* Style for the my payments section */
+            #myPaymentsDiv div {
+                padding: 1rem;
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                color: #fff;
+            }
+
+            #myPaymentsDiv .row {
+                text-align: center;
+                color: rgb(255, 255, 255);
+            }
+
+            #myPaymentsDiv .tableContainer {
+                scroll-behavior: smooth;
+                max-height: 400px; /* Adjust this value as needed */
+                overflow-y: auto;
+                border: 1px solid white;
+                border-radius: 5px;
+            }
+
+            #myPaymentsDiv .table {
+                border: 1px solid white;
+                color: white;
+            }
+
+            #myPaymentsDiv .table thead th {
+                border: 1px solid orange;
+                position: sticky;
+                top: 0;
+            }
+
+            /* #myPaymentsDiv .table td, 
+            #myPaymentsDiv .table th {
+                border: 1px solid #0097b2;
+
+            } */
+
+            #myPaymentsDiv .table-striped tbody tr:nth-of-type(odd) {
+                background-color: rgba(255, 255, 255, 0.05);
+            }
+
+            #myPaymentsDiv .table-hover tbody tr:hover {
+                background-color: rgba(255, 165, 0, 0.1); /* Orange tint on hover */
+            }
+
+            /* Style for the share testimonials section */
+
+            #shareTestimonialsDiv{
+                align-items: center;
+                justify-content: center;
+            }
+
+            #shareTestimonialsDiv div {
+                display: flex;
+                width: 55%;
+                border-radius: 2rem;
+                flex-direction: column;
+                /* gap: 1rem; */
+                background-color: #fff;
+                color: #fff;
+            }
+
+            #shareTestimonialsDiv div .formImgContainer {
+                width: 100%;
+                display: inline-flex;
+            }
+
+            #shareTestimonialsDiv div .formImgContainer .formImg {
+                height: 6rem;
+                width: 6rem;
+                background-image: url("/images/icons/form.PNG");
+                background-position: center;
+                background-repeat: no-repeat;
+            }
+
+            #shareTestimonialsDiv div .formTxTContainer {
+                width: 100%;
+                box-sizing: border-box;
+                padding: 1rem;
+            }
+
+            #shareTestimonialsDiv div form {
+                display: flex;
+                flex-direction: column;
+                position: relative;
+                gap: 1rem;
+            }
+
+            #shareTestimonialsDiv .textarea-container {
+                width: 100%;
+                text-align: center;
+            }
+
+            #shareTestimonialsDiv textarea{
+                width: 100%;
+                min-height: 100px;
+                padding: 12px;
+                border-radius: 8px;
+                border: 1px solid rgb(20, 132, 177);
+
+                /* border: none; */
+                resize: vertical;
+                /* font-family: inherit; */
+                box-sizing: border-box;
+                font-size: 1rem;
+            }
+
+            #shareTestimonialsDiv .formSubmit{
+                position: absolute;
+                right: 1rem;
+                bottom: -0.5rem;
+                width:fit-content;
+                
+            }
+
+            #shareTestimonialsDiv .formSubmit input[type="submit"]{
+                padding: 8px 16px;
+                width:fit-content;
+                background-color: #0097b2;
+                color: rgb(255, 255, 255);
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+
+    </style>
+     <script>
+        function toggleMenu() {
+            document.querySelector(".lowerlayer").classList.toggle("show");
+        }
+    
+        function showPrograms() {
+            const homeDiv = document.getElementById("homeDiv");
+            const freeVideos = document.getElementById("freeTutorialsDiv")
+            const programsDiv = document.getElementById("programsDiv");
+            const natedEngBody = document.querySelector(".NatedEng-body");
+            const universityEngBody = document.querySelector(".UniversityEng-Body");
+            const liveCoursesDiv = document.getElementById("liveCoursesDiv");
+            const liabraryDiv = document.getElementById("liabraryDiv");
+            const myPaymentsDiv = document.getElementById("myPaymentsDiv");
+            const shareYourStory = document.getElementById("shareTestimonialsDiv")
+
+
+
+
+
+            homeDiv.classList.add("hide");
+            freeVideos.classList.remove("active");
+            programsDiv.classList.add("active");
+            natedEngBody.classList.remove("active");
+            universityEngBody.classList.remove("active");
+            liveCoursesDiv.classList.remove("active");
+            liabraryDiv.classList.remove("active");
+            myPaymentsDiv.classList.remove("active");
+            shareYourStory.classList.remove("active");
+        }
+
+        function showFreeTutorials(){
+            const freeVideos = document.getElementById("freeTutorialsDiv");
+            const homeDiv = document.getElementById("homeDiv");
+            const programsDiv = document.getElementById("programsDiv");
+            const natedEngBody = document.querySelector(".NatedEng-body");
+            const universityEngBody = document.querySelector(".UniversityEng-Body");
+            const liveCoursesDiv = document.getElementById("liveCoursesDiv");
+            const liabraryDiv = document.getElementById("liabraryDiv");
+            const myPaymentsDiv = document.getElementById("myPaymentsDiv");
+            const shareYourStory = document.getElementById("shareTestimonialsDiv")
+
+
+
+
+
+            homeDiv.classList.add("hide");
+            freeVideos.classList.add("active");
+            programsDiv.classList.remove("active");
+            natedEngBody.classList.remove("active");
+            universityEngBody.classList.remove("active");
+            liveCoursesDiv.classList.remove("active");
+            liabraryDiv.classList.remove("active");
+            myPaymentsDiv.classList.remove("active");
+            shareYourStory.classList.remove("active");
+            
+
+        }
+
+    
+        function showNatedPrograms() {
+            const homeDiv = document.getElementById("homeDiv");
+            const freeVideos = document.getElementById("freeTutorialsDiv");
+            const programsDiv = document.getElementById("programsDiv");
+            const natedEngBody = document.querySelector(".NatedEng-body");
+            const universityEngBody = document.querySelector(".UniversityEng-Body");
+            const liveCoursesDiv = document.getElementById("liveCoursesDiv");
+            const liabraryDiv = document.getElementById("liabraryDiv");
+            const myPaymentsDiv = document.getElementById("myPaymentsDiv");
+            const shareYourStory = document.getElementById("shareTestimonialsDiv")
+
+
+
+
+            homeDiv.classList.add("hide");
+            programsDiv.classList.remove("active");
+            natedEngBody.classList.add("active");
+            universityEngBody.classList.remove("active");
+            freeVideos.classList.remove("active");
+            liveCoursesDiv.classList.remove("active");
+            liabraryDiv.classList.remove("active");
+            myPaymentsDiv.classList.remove("active");
+            shareYourStory.classList.remove("active");
+        }
+    
+        function showUniversityPrograms() {
+            const homeDiv = document.getElementById("homeDiv");
+            const programsDiv = document.getElementById("programsDiv");
+            const natedEngBody = document.querySelector(".NatedEng-body");
+            const universityEngBody = document.querySelector(".UniversityEng-Body");
+            const freeVideos = document.getElementById("freeTutorialsDiv");
+            const liveCoursesDiv = document.getElementById("liveCoursesDiv");
+            const liabraryDiv = document.getElementById("liabraryDiv");
+            const myPaymentsDiv = document.getElementById("myPaymentsDiv");
+            const shareYourStory = document.getElementById("shareTestimonialsDiv")
+
+
+
+
+    
+            homeDiv.classList.add("hide");
+            programsDiv.classList.remove("active");
+            natedEngBody.classList.remove("active");
+            universityEngBody.classList.add("active");
+            freeVideos.classList.remove("active");
+            liveCoursesDiv.classList.remove("active");
+            liabraryDiv.classList.remove("active");
+            myPaymentsDiv.classList.remove("active");
+            shareYourStory.classList.remove("active");
+
+        }
+
+        function showLiveCourses(){
+            const homeDiv = document.getElementById("homeDiv");
+            const programsDiv = document.getElementById("programsDiv");
+            const natedEngBody = document.querySelector(".NatedEng-body");
+            const universityEngBody = document.querySelector(".UniversityEng-Body");
+            const liveCoursesDiv = document.getElementById("liveCoursesDiv");
+            const freeVideos = document.getElementById("freeTutorialsDiv");
+            const liabraryDiv = document.getElementById("liabraryDiv");
+            const myPaymentsDiv = document.getElementById("myPaymentsDiv");
+            const shareYourStory = document.getElementById("shareTestimonialsDiv")
+
+
+
+    
+            homeDiv.classList.add("hide");
+            programsDiv.classList.remove("active");
+            natedEngBody.classList.remove("active");
+            universityEngBody.classList.remove("active");
+            freeVideos.classList.remove("active");
+            liveCoursesDiv.classList.add("active");
+            liabraryDiv.classList.remove("active");
+            myPaymentsDiv.classList.remove("active");
+            shareYourStory.classList.remove("active");
+           }
+
+        function displayBooks(){
+            const homeDiv = document.getElementById("homeDiv");
+            const programsDiv = document.getElementById("programsDiv");
+            const natedEngBody = document.querySelector(".NatedEng-body");
+            const universityEngBody = document.querySelector(".UniversityEng-Body");
+            const liveCoursesDiv = document.getElementById("liveCoursesDiv");
+            const freeVideos = document.getElementById("freeTutorialsDiv");
+            const liabraryDiv = document.getElementById("liabraryDiv");
+            const myPaymentsDiv = document.getElementById("myPaymentsDiv");
+            const shareYourStory = document.getElementById("shareTestimonialsDiv")
+
+
+
+    
+            homeDiv.classList.add("hide");
+            programsDiv.classList.remove("active");
+            natedEngBody.classList.remove("active");
+            universityEngBody.classList.remove("active");
+            freeVideos.classList.remove("active");
+            liveCoursesDiv.classList.remove("active");
+            liabraryDiv.classList.add("active");
+            myPaymentsDiv.classList.remove("active");
+            shareYourStory.classList.remove("active");
+        }
+
+        function showMyPayments(){
+            const homeDiv = document.getElementById("homeDiv");
+            const programsDiv = document.getElementById("programsDiv");
+            const natedEngBody = document.querySelector(".NatedEng-body");
+            const universityEngBody = document.querySelector(".UniversityEng-Body");
+            const liveCoursesDiv = document.getElementById("liveCoursesDiv");
+            const freeVideos = document.getElementById("freeTutorialsDiv");
+            const liabraryDiv = document.getElementById("liabraryDiv");
+            const myPaymentsDiv = document.getElementById("myPaymentsDiv");
+            const shareYourStory = document.getElementById("shareTestimonialsDiv")
+
+
+
+            homeDiv.classList.add("hide");
+            programsDiv.classList.remove("active");
+            natedEngBody.classList.remove("active");
+            universityEngBody.classList.remove("active");
+            freeVideos.classList.remove("active");
+            liveCoursesDiv.classList.remove("active");
+            liabraryDiv.classList.remove("active");
+            myPaymentsDiv.classList.add("active");
+            shareYourStory.classList.remove("active");
+        }
+
+        function shareYourStory(){
+            const homeDiv = document.getElementById("homeDiv");
+            const programsDiv = document.getElementById("programsDiv");
+            const natedEngBody = document.querySelector(".NatedEng-body");
+            const universityEngBody = document.querySelector(".UniversityEng-Body");
+            const liveCoursesDiv = document.getElementById("liveCoursesDiv");
+            const freeVideos = document.getElementById("freeTutorialsDiv");
+            const liabraryDiv = document.getElementById("liabraryDiv");
+            const myPaymentsDiv = document.getElementById("myPaymentsDiv");
+            const shareYourStory = document.getElementById("shareTestimonialsDiv")
+
+
+            homeDiv.classList.add("hide");
+            programsDiv.classList.remove("active");
+            natedEngBody.classList.remove("active");
+            universityEngBody.classList.remove("active");
+            freeVideos.classList.remove("active");
+            liveCoursesDiv.classList.remove("active");
+            liabraryDiv.classList.remove("active");
+            myPaymentsDiv.classList.remove("active");
+            shareYourStory.classList.add("active");
+        }
+    
+        document.addEventListener("DOMContentLoaded", function () {
+            const registerCoursesNav = document.querySelector(".mainSticky nav:nth-child(1)");
+            registerCoursesNav.addEventListener("click", showPrograms);
+
+            const getFreeTutorialsNav = document.querySelector(".mainSticky nav:nth-child(2)");
+            getFreeTutorialsNav.addEventListener("click", showFreeTutorials);
+
+            const accessLiveCourses = document.querySelector(".mainSticky nav:nth-child(3)");
+            accessLiveCourses.addEventListener("click", showLiveCourses);
+
+            const accessFreeBooks = document.querySelector(".mainSticky nav:nth-child(4)");
+            accessFreeBooks.addEventListener("click", displayBooks);
+
+            const accessMyPayments = document.querySelector(".mainSticky nav:nth-child(5)");
+            accessMyPayments.addEventListener("click", showMyPayments);
+
+            const accessToShareStory = document.querySelector(".mainSticky nav:nth-child(6)");
+            accessToShareStory.addEventListener("click", shareYourStory);
+    
+            const natedLink = document.getElementById("nated");
+            natedLink.addEventListener("click", showNatedPrograms);
+    
+            const universityLink = document.getElementById("unisa");
+            universityLink.addEventListener("click", showUniversityPrograms);
+        });
+
+
+         // Additional protection against right-click downloads
+            document.addEventListener('DOMContentLoaded', function() {
+                const viewers = document.querySelectorAll('.book-viewer-container');
+                viewers.forEach(viewer => {
+                    viewer.addEventListener('contextmenu', function(e) {
+                        e.preventDefault();
+                        alert('Downloading books is disabled. Please read online.');
+                    });
+                });
+            });
+         
+         
+         
+         
+         ///// javascript for the couse   payment  check ........................................................................................................
+	     async function handleCourseClick(courseName, level) {
+        	 
+        	 
+							    	
+		const courseUrl = `/student/BoilerMakerTrade/tutorials?course=${encodeURIComponent(courseName)}&level=${encodeURIComponent(level)}`;
+	    		window.location.href = courseUrl;
+		
+			}
+			
+    </script>
+</head>
+
+
+<body>
+    <header>
+        <!-- Header content remains the same -->
+        <header>
+            <div class="upperlayer">
+                <div class="studDetailMain">
+                    <div class="imgSect">
+                        <img th:src="@{/images/icons/pretty.jpg}">
+                    </div>
+                    <div class="studName">
+                        <p><h3>Pretty Chivandire</h3></p>
+                    </div>
+                </div>
+                <div class="notfMain">
+                    <div class="icon">
+                        <img th:src="@{/images/icons/notification-bell.png}">
+                    </div>
+                    <div class="descr">
+                        <h3>Notifications</h3>
+                    </div>
+                </div>
+                <div class="hideLower" onclick="toggleMenu()"><img th:src="@{/images/icons/menu.png}"></div>
+            </div>
+            <div class="lowerlayer">
+                <div class="logoMain">
+                    <div class="logo">
+                        <img th:src="@{/images/logos/logo.png}">
+                    </div>
+                    <div class="logoDescr">
+                        <div class="descr1">
+                            <h3>STUDYPOINT</h3>
+                        </div>
+                        <div class="descri2">
+                            <h3>TUTORIALS</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="navMain1">
+                    <div class="containerNav">
+                        <div class="overview">Home</div>
+                        <div class="acaProg">Academic Progress</div>
+                        <div class="searchbar">Search....</div>
+                    </div>
+                </div>
+                <div class="navMain2">
+                    <div class="containerNav">
+                        <div class="stud">
+                            <div class="studNumDescr">Student Number</div>
+                            <div class="studNumObj">:: S010067</div>
+                        </div>
+                        <div class="logout">Logout</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+    </header>
+
+
+
+    <main>
+        <section class="headerBackgroundCover"></section>
+        <section class="ContentBackgroundCover">
+            <section class="stickyPanel">
+                <!-- Sticky panel content remains the same -->
+                <div class="mainSticky">
+                    <nav>
+                        <div class="contentIcon">
+                            <img th:src="@{/images/icons/register.png}">
+                        </div>
+                        <div class="ContentDes">Register Courses</div>
+                    </nav>
+                    <nav>
+                        <div class="contentIcon">
+                            <img th:src="@{/images/icons/free.png}">
+                        </div>
+                        <div class="ContentDes">Try, Tutorials</div>
+                    </nav>
+                    <nav>
+                        <div class="contentIcon">
+                            <img th:src="@{/images/icons/onllineClasses.png}">
+                        </div>
+                        <div class="ContentDes">Online Courses</div>
+                    </nav>
+                    <nav>
+                        <div class="contentIcon">
+                            <img th:src="@{/images/icons/library.png}">
+                        </div>
+                        <div class="ContentDes">Liabrary</div>
+                    </nav>
+                    <nav>
+                        <div class="contentIcon">
+                            <img th:src="@{/images/icons/payments.png}">
+                        </div>
+                        <div class="ContentDes">My Payments</div>
+                    </nav>
+                    <nav>
+                        <div class="contentIcon">
+                            <img th:src="@{/images/icons/payments.png}">
+                        </div>
+                        <div class="ContentDes">Share your story</div>
+                    </nav>
+                </div>
+            </section>
+            <section class="Content">
+                <!-- Home Section -->
+                <div id="homeDiv">
+                    <div class="intro">
+                        <p>Ready to Get</p>
+                        <p>Started?</p>
+                    </div>
+                    <div class="introDescr">
+                        <p>Welcome to The School Of Engineering ! Head your <i>"Academic Progress" </i>or</p><br>
+                        <p><i>"Courses"</i> to get jump start on your course work.</p>
+                    </div>
+                </div>
+
+                <!-- Programs Section -->
+                <div id="programsDiv">
+                    <div>
+                        <h1>Programs / Courses</h1>
+                        <div class="course" id="nated">
+                            <a onclick="showNatedPrograms()">Nated Engineering</a>
+                        </div>
+                        <div class="course" id="unisa">
+                            <a onclick="showUniversityPrograms()">University Courses</a>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                
+        
+
+                <!-- Free Tutorials Section -->
+               <div id="freeTutorialsDiv">
+				    <div>
+				        <div class="free-access-descri">
+				            <div class="txt">
+				                <h3>Access all courses @ <span>100%</span> off discount</h3>
+				            </div>
+				        </div>
+				        <div class="video-container-main">
+				            <div th:if="${videos == null or videos.empty}">
+				                <p>No videos found in database</p>
+				            </div>
+				            <div th:unless="${videos == null or videos.empty}">
+				                <div class="video-container">
+							        <div class="video-item" th:each="video : ${videos}">
+							            <!-- Video Frame -->
+							            <div class="video-frame">
+							                <a th:href="@{/student/video/stream/{fileName}(fileName=${video.fileName})}">
+							                    <video preload="metadata">
+							                        <source th:src="@{/video/stream/{fileName}(fileName=${video.fileName})}" type="video/mp4">
+							                        Your browser does not support the video tag.
+							                    </video>
+							                </a>
+							            </div>
+							            <!-- Video Title -->
+							            <div class="video-title">
+							                <p th:href="@{/video/stream/{fileName}(fileName=${video.fileName})}" th:text="${video.fileName}"></p>
+							         	</div>
+							    </div>
+							</div>
+				        </div>
+				    </div>
+				</div>
+               
+			</div>
+		         
+		         
+		         
+
+                 <!-- Live courses section -->
+                 <div id="liveCoursesDiv">
+                    <div>
+                        <div><h3>No, Available live courses</h3></div>
+                        <div></div>
+                    </div>
+                 </div>
+
+                <!-- Library section -->
+                <div id="liabraryDiv">
+                    <div>
+                        <div class="free-access-descri">
+                            <div class="txt">
+                                <h3>Read all books <span>online only</span> (download disabled)</h3>
+                            </div>
+                        </div>
+                        <div class="book-container-main">
+                            <div class="book-container">
+                                <div class="book-item" th:each="book : ${books}">
+                                    <!-- Book Cover with embedded viewer -->
+                                    <div class="book-viewer-container">
+                                        <iframe th:src="@{/book/viewer/{fileName}(fileName=${book.fileName})}" 
+                                                class="book-viewer"
+                                                frameborder="0"
+                                                allow="fullscreen"
+                                                sandbox="allow-scripts allow-same-origin">
+                                        </iframe>
+                                    </div>
+                                    <!-- Book Info -->
+                                    <div class="book-info">
+                                        <h4 th:text="${book.fileName}"></h4>
+                                        <p class="course-name" th:text="${book.courseName}"></p>
+                                    </div>
+                                    <div class="freeIcon"></div>
+                                    <div class="no-download-note">(Reading only - downloads disabled)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- my payments section -->
+                 <div id="myPaymentsDiv">
+                    <div>
+                        <div class="row">
+                            <h1>Payments history</h1>
+                        </div>
+                        <div class="tableContainer">
+                            <table class="table table-striped table-bordered table-hover">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Date-Time</th>
+                                        <th>Amount</th>
+                                        <th>Course-Name</th>
+                                        <th>Course-Field</th>
+                                        <th>Reference</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="payment: ${myPayments}">
+                                    	<td th:text="${payment.id}"></td>
+                                        <td th:text="${payment.updatedAt}"></td>
+                                        <td th:text="${payment.amount}"></td>
+                                        <td th:text="${payment.courseName}"></td>
+                                        <td th:text="${payment.courseFolderPath}"></td>
+                                        <td th:text="${payment.email}"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                 </div>
+
+                <!-- share your story section -->
+                <div id="shareTestimonialsDiv">
+                    <div>
+                        <div class="formImgContainer">
+                            <div class="formImg"></div>
+                        </div>
+                        <div class="formTxTContainer">
+                        
+                            <form th:action="@{/student/shareYourStory}" method="post" th:object="${userShareStory}">
+                            
+							    <div class="textarea-container">
+							        <textarea th:field="*{story}" placeholder="Share your story here (max 100 words)..."
+							                  maxlength="100"></textarea>
+							    </div>
+							    <div class="formSubmit">
+							        <input type="submit" value="Submit">
+							    </div>
+							</form>                         
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nated Engineering Section -->
+                <section class="NatedEng-body">
+                    <!-- Nated Engineering content remains the same -->
+                     <div class="NatedUniContainer">
+                        <div class="NatedEng-header">
+                            <h1>Nated Engineering</h1>
+                        </div>
+                        <div>
+                            <div class="NatedEng-sidebar">
+                                <div style="text-align: center; width: 100%;">
+                                    <h1>Modules</h1>
+                                </div>
+                                <div class="NatedEng-menu">
+                                    <div class="NatedEng-menu-item">
+                                        <span>Mechanical Engineering</span>
+                                        <div class="NatedEng-dropdown">
+                                            <a href="#NatedEng-mechanical-engineering">Mechanical Engineering</a>
+                                            <a href="#NatedEng-fitting-machining">Fitting & Machining</a>
+                                            <a href="#NatedEng-diesel-trade">Diesel Trade</a>
+                                            <a href="#NatedEng-motor-trade">Motor Trade</a>
+                                            <a href="#NatedEng-boilermaker-trade">Boiler Maker Trade</a>
+                                        </div>
+                                    </div>
+                                    <div class="NatedEng-menu-item">
+                                        <span>Electrical Engineering</span>
+                                        <div class="NatedEng-dropdown">
+                                            <a href="#">Electrical Engineering</a>
+                                        </div>
+                                    </div>
+                                    <div class="NatedEng-menu-item">
+                                        <span>Chemical Engineering</span>
+                                        <div class="NatedEng-dropdown">
+                                            <a href="#">Chemical Engineering</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+
+
+                            <div class="NatedEng-content">
+                                <section id="NatedEng-fitting-machining">
+                                    <h1>Fitting & Machining</h1>
+                                    <div class="NatedEng-menu">
+                                        <div class="NatedEng-menu-item">
+                                            <span>N2</span>
+                                            <div class="NatedEng-dropdown">
+                                                <a href="payment.html">Engineering Mathematics</a>
+                                                <a href="#">Engineering Science</a>
+                                                <a href="#">Fitting & Machining</a>
+                                                <a href="#">Engineering Drawing</a>
+                                            </div>
+                                        </div>
+                                        <div class="NatedEng-menu-item">
+                                            <span>N3</span>
+                                            <div class="NatedEng-dropdown">
+                                                <a href="#">Engineering Mathematics</a>
+                                                <a href="#">Engineering Drawing</a>
+                                                <a href="#">Mechanotechnology</a>
+                                                <a href="#">Engineering Science</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                        
+                                <section id="NatedEng-diesel-trade">
+                                    <h1>Diesel Trade</h1>
+                                    <div class="NatedEng-menu">
+                                        <div class="NatedEng-menu-item">
+                                            <span>N2</span>
+                                            <div class="NatedEng-dropdown">
+                                                <a href="#">Engineering Mathematics</a>
+                                                <a href="#">Diesel Trade Theory</a>
+                                                <a href="#">Engineering Science</a>
+                                                <a href="#">Mechanical Drawing</a>
+                                            </div>
+                                        </div>
+                                        <div class="NatedEng-menu-item">
+                                            <span>N3</span>
+                                            <div class="NatedEng-dropdown">
+                                                <a href="#">Engineering Mathematics</a>
+                                                <a href="#">Engineering Drawing</a>
+                                                <a href="#">Mechanotechnology / Diesel Trade Theory</a>
+                                                <a href="#">Engineering Science</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                        
+                                <section id="NatedEng-motor-trade">
+                                    <h1>Motor Trade</h1>
+                                    <div class="NatedEng-menu">
+                                        <div class="NatedEng-menu-item">
+                                            <span>N2</span>
+                                            <div class="NatedEng-dropdown">
+                                                <a href="#">Engineering Mathematics</a>
+                                                <a href="#">Motor Trade Theory</a>
+                                                <a href="#">Engineering Science</a>
+                                                <a href="#">Mechanical Drawing</a>
+                                            </div>
+                                        </div>
+                                        <div class="NatedEng-menu-item">
+                                            <span>N3</span>
+                                            <div class="NatedEng-dropdown">
+                                                <a href="#">Engineering Mathematics</a>
+                                                <a href="#">Engineering Drawing</a>
+                                                <a href="#">Mechanotechnology / Motor Trade Theory</a>
+                                                <a href="#">Engineering Science</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                        
+                                <section id="NatedEng-boilermaker-trade">
+                                    <h1>Boiler Maker Trade</h1>
+                                    <div class="NatedEng-menu">
+                                        <div class="NatedEng-menu-item">
+                                            <span>N2</span>
+                                            <div class="NatedEng-dropdown">
+											    <a href="#">Engineering Mathematics</a>
+											    <a href="#" onclick="event.preventDefault(); handleCourseClick('BoilerMakerTradeTheory', 'mechanicalN2')">Boiler Maker Trade Theory</a>
+											    <a href="#">Engineering Science</a>
+											    <a href="#">Mechanical Drawing</a>
+											</div>
+                                        </div>
+                                        <div class="NatedEng-menu-item">
+                                            <span>N3</span>
+                                            <div class="NatedEng-dropdown">
+                                                <a href="#">Engineering Mathematics</a>
+                                                <a href="#">Engineering Drawing</a>
+                                                <a href="#">Mechanotechnology / Boiler Maker Trade Theory</a>
+                                                <a href="#">Engineering Science</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                                
+                                <section id="NatedEng-mechanical-engineering">
+                                    <h1>Mechanical Engineering</h1>
+                                    <div class="NatedEng-menu">
+                                        <div class="NatedEng-menu-item">
+                                            <span>N4</span>
+                                            <div class="NatedEng-dropdown">
+                                                <a href="payment.html">Engineering Mathematics</a>
+                                                <a href="#">Engineering Science</a>
+                                                <a href="#">Mechanical Drawing</a>
+                                                <a href="#">Mechanotechniques</a>
+                                            </div>
+                                        </div>
+                                        <div class="NatedEng-menu-item">
+                                            <span>N5</span>
+                                            <div class="NatedEng-dropdown">
+                                                <a href="#">Engineering Mathematics</a>
+                                                <a href="#">Engineering Physics</a>
+                                                <a href="#">Fluid Mechanics</a>
+                                                <a href="#">Strength</a>
+                                                <a href="#">Power Machines</a>
+                                                <a href="#">Mechanical Drawing & Design</a>
+                                                <a href="#">Mechanotechniques</a>
+                                                <a href="#">Computer Aided Drafting</a>
+                                            </div>
+                                        </div>
+                                        <div class="NatedEng-menu-item">
+                                            <span>N6</span>
+                                            <div class="NatedEng-dropdown">
+                                                <a href="#">Engineering Mathematics</a>
+                                                <a href="#">Engineering Physics</a>
+                                                <a href="#">Fluid Mechanics</a>
+                                                <a href="#">Strength</a>
+                                                <a href="#">Power Machines</a>
+                                                <a href="#">Mechanical Drawing & Design</a>
+                                                <a href="#">Mechanotechniques</a>
+                                                <a href="#">Computer Aided Drafting</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- University Engineering Section -->
+                <section class="UniversityEng-Body">
+                    <!-- University Engineering content remains the same -->
+                    <!-- <div class="UniversityEng-"header>
+                        <h1>University Engineering</h1>
+                    </div>
+                    
+                    <div class="UniversityEng-sidebar">
+                        <div style="text-align: center; width: 100%;">
+                            <h1>Modules</h1>
+                        </div>
+                        <div class="UniversityEng-menu">
+                            <div class="UniversityEng-menu-item">
+                                <span>Civil Engineering</span>
+                                <div class="UniversityEng-dropdown">
+                                    <a href="#UniversityEng-civil-engineering">Civil Engineering</a>
+                                    <a href="#UniversityEng-structural-engineering">Structural Engineering</a>
+                                    <a href="#UniversityEng-geotechnical-engineering">Geotechnical Engineering</a>
+                                </div>
+                            </div>
+                            <div class="UniversityEng-menu-item">
+                                <span>Electrical Engineering</span>
+                                <div class="UniversityEng-dropdown">
+                                    <a href="#">Electrical Engineering</a>
+                                </div>
+                            </div>
+                            <div class="UniversityEng-menu-item">
+                                <span>Chemical Engineering</span>
+                                <div class="UniversityEng-dropdown">
+                                    <a href="#">Chemical Engineering</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="UniversityEng-content">
+                        <section id="UniversityEng-civil-engineering">
+                            <h1>Civil Engineering</h1>
+                            <div class="UniversityEng-menu">
+                                <div class="UniversityEng-menu-item">
+                                    <span>Year 1</span>
+                                    <div class="UniversityEng-dropdown">
+                                        <a href="#">Mathematics</a>
+                                        <a href="#">Physics</a>
+                                        <a href="#">Engineering Drawing</a>
+                                    </div>
+                                </div>
+                                <div class="UniversityEng-menu-item">
+                                    <span>Year 2</span>
+                                    <div class="UniversityEng-dropdown">
+                                        <a href="#">Structural Analysis</a>
+                                        <a href="#">Fluid Mechanics</a>
+                                        <a href="#">Geotechnical Engineering</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </section> -->
+            </section>
+        </section>
+    </main>
+    <footer>
+        <div class="upperFooter">
+            <div class="schoolLogo">
+                <div class="schoolLogo1">
+                    <img th:src="@{/images/logos/full.png}">
+                </div>
+            </div>
+            <div class="paymentLogo">
+                <div class="paystackKey">
+                    <img th:src="@{/images/logos/secure_payment.png}">
+                </div>
+                <div class="paystack">
+                    <img th:src="@{/images/logos/paystack.png}">
+                </div>
+            </div>
+            <div class="support">
+                <div class="supportUs">
+                    <h3>Support</h3>
+                </div>
+                <div class="supportUl">
+                    <ul>
+                        <li><a>FAQ</a></li>
+                        <li>How It Works</li>
+                        <li>Reporting</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="contactUs">
+                <div class="contact">
+                    <h3>Contact us</h3>
+                </div>
+                <div class="contactUl">
+                    <ul>
+                        <li>Email : <a>info.studypoint.co.za</a></li>
+                        <li>Whatsapp : <a>+27 65 3293 657</a></li>
+                        <li>Tiktok</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="lowerFooter">
+            <div class="copyRight">Copyright 2025 | Developed by C&L-Tronics</div>
+            <div class="terms">Terms of use | Privacy Policy</div>
+        </div>
+    </footer>
+</body>
+</html>
+
+
+

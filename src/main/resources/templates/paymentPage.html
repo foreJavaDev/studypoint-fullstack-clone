@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Complete Your Payment</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Paystack JS -->
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+
+    <style>
+        .payment-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .course-title {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+        }
+        .price-display {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #27ae60;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container payment-container">
+    <h1 class="course-title">Complete Your Payment</h1>
+
+    <!-- Alert if no course info -->
+    <div th:if="${courseName == null}" class="alert alert-warning">
+        Missing course details. Please go back and select a course.
+    </div>
+
+    <div class="course-info mb-4" th:if="${courseName != null}">
+        <h3 th:text="'Course: ' + ${courseName}"></h3>
+        <p class="text-muted" th:text="'Level: ' + ${level}"></p>
+        <div class="price-display" th:if="${coursePrice != null}">
+            Total Price: <span th:text="${'R' + #numbers.formatDecimal(coursePrice, 1, 2)}"></span>
+        </div>
+        <div th:if="${error != null}" class="alert alert-danger" th:text="${error}"></div>
+    </div>
+
+    <!-- Payment Form -->
+    <form id="paymentForm" th:if="${courseName != null}">
+        <input type="hidden" name="courseName" th:value="${courseName}">
+        <input type="hidden" name="level" th:value="${level}">
+        <input type="hidden" name="amount" th:value="${coursePrice}">
+
+        <div class="mb-3">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" class="form-control" id="email" name="email" required>
+        </div>
+
+        <div class="d-grid gap-2">
+            <button type="submit" id="payBtn" class="btn btn-primary btn-lg">
+                Pay Now
+            </button>
+        </div>
+    </form>
+
+    <!-- Payment Logos -->
+    <div class="payment-methods mt-4">
+        <p class="text-muted">We accept:</p>
+        <img src="/images/visa.png" width="50" class="me-2">
+        <img src="/images/mastercard.png" width="50" class="me-2">
+        <img src="/images/paystack.png" width="50">
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const paymentForm = document.getElementById('paymentForm');
+    const payBtn = document.getElementById('payBtn');
+
+    if (paymentForm) {
+        paymentForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            payBtn.disabled = true;
+            payBtn.innerText = "Processing...";
+
+            const formData = new FormData(paymentForm);
+            const courseName = formData.get('courseName');
+            const level = formData.get('level');
+            const email = formData.get('email');
+
+            try {
+                const response = await fetch('/initialize-payment', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: new URLSearchParams({
+                        courseName,
+                        level,
+                        email
+                    })
+                });
+
+                if (!response.ok) {
+                    const err = await response.text();
+                    throw new Error(err || "Failed to initialize payment.");
+                }
+
+                const data = await response.json();
+
+                if (data.paymentUrl) {
+                    window.location.href = data.paymentUrl; // Redirect to Paystack page
+                } else {
+                    throw new Error("No payment URL returned.");
+                }
+
+            } catch (err) {
+                console.error("Error:", err.message);
+                alert("Error: " + err.message);
+                payBtn.disabled = false;
+                payBtn.innerText = "Pay Now";
+            }
+        });
+    }
+});
+</script>
+</body>
+</html>

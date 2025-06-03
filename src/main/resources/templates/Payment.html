@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Course Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #FFEB3B, #1a76ac, #ADD8E6, #1a76ac);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            transition: margin-right 0.3s ease-in-out;
+            border: 2px solid #FFEB3B;
+        }
+        .course-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+            text-align: center;
+        }
+        .picture-section {
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+            border-radius: 8px;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+            margin-bottom: 20px;
+            width: 85%;
+        }
+        .picture-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        .picture-section:hover img {
+            transform: scale(1.05);
+        }
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        .about-us {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.5;
+            text-align: justify;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f0f0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .payment-popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            right: 0;
+            width: 300px;
+            height: 70%;
+            background-color: #f1f1f1;
+            box-shadow: -2px 0 5px rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            box-sizing: border-box;
+            z-index: 1000;
+            transition: transform 0.3s ease-in-out, top 0.3s ease-in-out;
+            transform: translateX(100%);
+            margin-top: -25%;
+        }
+        .payment-popup.show {
+            display: block;
+            transform: translateX(0);
+        }
+        .close-popup {
+            text-align: right;
+            font-size: 18px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        .popup-content {
+            margin-top: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #333;
+        }
+        input, select {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        #amount {
+            border: none;
+            background-color: #f1f1f1;
+            color: #555;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .paystack-logo {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .paystack-logo img {
+            width: 100px;
+            height: auto;
+        }
+        .paystack-text {
+            text-align: center;
+            font-size: 12px;
+            color: #555;
+            margin-top: 5px;
+        }
+    </style>
+    <script>
+        // ... (existing JavaScript code remains unchanged)
+        function togglePopup() {
+            var popup = document.getElementById("paymentPopup");
+            popup.classList.toggle("show");
+    
+            var container = document.querySelector('.container');
+            if (popup.classList.contains("show")) {
+                container.style.marginRight = "300px";
+            } else {
+                container.style.marginRight = "0";
+            }
+        }
+    
+        function updateAmount() {
+            var currency = document.getElementById("currency").value;
+            var amountInput = document.getElementById("amount");
+            
+            if (currency === "USD") {
+                amountInput.value = 30; // Set amount in USD
+            } else if (currency === "ZAR") {
+                amountInput.value = 600; // Set amount in ZAR
+            } else {
+                amountInput.value = '';
+            }
+        }
+    
+        function validateForm(event) {
+            var currency = document.getElementById("currency").value;
+            if (!currency) {
+                alert("Please select a currency.");
+                event.preventDefault();
+            }
+        }
+    
+        // Disable right-click context menu
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+    
+        // Disable specific key combinations (e.g., F12 for Developer Tools)
+        document.addEventListener('keydown', function(e) {
+            if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && e.keyCode == 73)) { // F12 or Ctrl+Shift+I
+                e.preventDefault();
+            }
+        });
+    
+        // Add event listener to the picture section
+        document.addEventListener('DOMContentLoaded', function() {
+            var pictureSection = document.querySelector('.picture-section');
+            if (pictureSection) {
+                pictureSection.addEventListener('click', togglePopup);
+            }
+        });
+    </script>
+</head>
+<body>
+<div class="container">
+    <h1 class="course-title">Course Name</h1>
+    <div class="picture-section" onclick="togglePopup()">
+        <img src="https://via.placeholder.com/800x300.png?text=Course+Image" alt="Course Picture">
+    </div>
+    <div class="about-us">
+        <p>
+            Welcome to our course! In this section, we provide comprehensive insights and valuable knowledge
+            designed to enhance your understanding of the subject matter. Our experienced tutors are committed
+            to delivering high-quality content to help you achieve your learning goals. Whether you're a
+            beginner or looking to advance your skills, this course is tailored to meet your needs.
+        </p>
+    </div>
+</div>
+
+<div id="paymentPopup" class="payment-popup">
+    <div class="close-popup" onclick="togglePopup()">✖</div>
+    <div class="popup-content">
+        <h2>Complete Your Payment</h2>
+        <form th:action="@{/initialize-payment}" role="form" method="post" th:object="${paystackPayment}" onsubmit="validateForm(event)">
+            <label for="email">Email:</label>
+            <input type="email" id="email" th:field="*{email}" required/>
+
+            <label for="currency">Currency:</label>
+            <select id="currency" th:field="*{currency}" onchange="updateAmount()" required>
+                <option value="">Select Currency</option>
+                <option value="USD">USD</option>
+                <option value="ZAR">ZAR</option>
+            </select>
+
+            <label for="amount">Amount:</label>
+            <input type="text" id="amount" th:field="*{amount}" readonly/>
+
+            <button type="submit">Buy Now</button>
+        </form>
+        <div class="paystack-logo">
+            <img src="https://website-v3-assets.s3.amazonaws.com/assets/img/hero/Paystack-mark-white-twitter.png" alt="Paystack Logo">
+        </div>
+        <div class="paystack-text">Secured by Paystack</div>
+    </div>
+</div>
+</body>
+</html>

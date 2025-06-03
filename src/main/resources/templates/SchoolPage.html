@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<script th:inline="javascript">
+    function checkTokenExpiration() {
+        fetch('/checkAuth', {
+            method: 'GET',
+            credentials: 'include'
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Not authenticated');
+            }
+            return response.text();
+        })
+        .then(data => {
+            console.log('Authentication check successful:', data);
+        })
+        .catch(error => {
+            console.error('Authentication check failed:', error);
+            window.location.href = '/login';
+        });
+    }
+
+    // Check every minute
+    setInterval(checkTokenExpiration, 60000);
+
+    // Also check when the page loads
+    document.addEventListener('DOMContentLoaded', checkTokenExpiration);
+    </script>
+</head>
+<body>
+		<h2>Welcome to StudyPoint.com tutorials, here we cook</h2>
+</body>
+</html>

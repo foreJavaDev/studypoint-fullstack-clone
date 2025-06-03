@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Point Tutorials | Home Page</title>
+    <link th:href="@{/css/main.css}" rel="stylesheet">
+    <link th:href="@{/css/components.css}" rel="stylesheet">
+    <link th:href="@{/css/home/home.css}" rel="stylesheet">
+    <link th:href="@{/favicon.ico}" rel="shortcut icon" type="image/x-icon">
+    
+    <script type="text/javascript">
+		  
+		   
+		  function scrollToContactUs(){  
+			  
+			  const aboutSection = document.getElementById("contactUs-section");
+			   
+			   if(aboutSection){
+				   aboutSection.scrollIntoView({ behavior: "smooth"});
+			   }
+			   return false;
+		   } 
+		  
+    </script>
+    
+</head>
+
+<body>
+    <header>
+        <div class="fixed-header">
+            <div class="search-container">
+                <div class="search-block">
+                    <input type="text">
+                    <img th:src="@{/images/icons/search.png}" alt="search">
+                </div>
+                <div class="results d-none">
+                    <!-- Search results can be dynamically rendered here using Thymeleaf -->
+                </div>
+            </div>
+            <div class="user-block">
+                <a th:href="@{/register}">Register</a>
+                <a th:href="@{/login2}">Login</a>
+                <a th:href="@{/admin-login}">Admin</a>
+                <img th:src="@{/images/user/default.png}" alt="User">
+            </div>
+            <div class="mobile">
+                <button id="menu"><img th:src="@{/images/icons/menu.png}" alt="menu"></button>
+            </div>
+        </div>
+        <div class="desktop">
+            <div class="nav-container">
+                <div class="left">
+                    <a th:href="@{/'#}" class="logo">
+                        <img th:src="@{/images/logos/logo.png}" alt="logo">
+                        <div class="name">
+                            <span class="tun">StudyPoint</span>
+                            <span class="tut">Tutorials</span>
+                        </div>
+                    </a>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a th:href="@{/admissions}">Admissions</a></li>
+                        <li><a th:href="@{/about}">About</a></li>
+                        <li><a th:href="@{/library}">Library</a></li>
+                        <li><a th:href="@{/programs}">Programs</a></li>
+                        <li><a href="#" onclick="scrollToContactUs()">Contact Us</a></li>
+                        
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <div id="main">
+        <div class="first-block">
+            <div class="left">
+                <h1>Welcome to StudyPoint Tutorials!</h1>
+                <p>Discover the best tutors and resources for your studies. From introductory courses to advanced topics, we have got you covered.</p>
+                <b>Your Educational Success Is Guaranteed With Us</b>
+            </div>
+        </div>
+        <div class="second-block">
+            <div class="card card-1">Mechanical</div>
+            <div class="card card-2">Chemical</div>
+            <div class="card card-3">Structures</div>
+        </div>
+        <div class="third-block">
+            <!-- Additional content can go here -->
+        </div>
+                <div class="fourth-block">
+            <div class="card">
+                <div class="content">
+                  <svg th:fill="currentColor" th:viewBox="'0 0 24 24'" th:xmlns="'http://www.w3.org/2000/svg'">
+                    <th:path d="M20 9V5H4V9H20ZM20 11H4V19H20V11ZM3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM5 12H8V17H5V12ZM5 6H7V8H5V6ZM9 6H11V8H9V6Z"></th:path>
+                  </svg>
+                  <p class="para">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Modi laboriosam at voluptas minus culpa deserunt delectus sapiente inventore pariatur
+                  </p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="content">
+                  <svg th:fill="currentColor" th:viewBox="'0 0 24 24'" th:xmlns="'http://www.w3.org/2000/svg'">
+                    <th:path d="M20 9V5H4V9H20ZM20 11H4V19H20V11ZM3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM5 12H8V17H5V12ZM5 6H7V8H5V6ZM9 6H11V8H9V6Z"></th:path>
+                  </svg>
+                  <p class="para">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Modi laboriosam at voluptas minus culpa deserunt delectus sapiente inventore pariatur
+                  </p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="content">
+                  <svg th:fill="currentColor" th:viewBox="'0 0 24 24'" th:xmlns="'http://www.w3.org/2000/svg'">
+                    <th:path d="M20 9V5H4V9H20ZM20 11H4V19H20V11ZM3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2 3 3 3ZM5 12H8V17H5V12ZM5 6H7V8H5V6ZM9 6H11V8H9V6Z"></th:path>
+                  </svg>
+                  <p class="para">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Modi laboriosam at voluptas minus culpa deserunt delectus sapiente inventore pariatur
+                  </p>
+                </div>
+              </div>
+        </div>
+        
+    </div>
+    <footer>
+        <div class="hover-contact">
+            <div class="left">
+                <h1>Subscribe!</h1>
+                <p>Send us your email and we will send you a list of our Tutorial Services.</p>
+            </div>
+            <form action="" class="right"><input type="text" size="15"><button>send!</button></form>
+        </div>
+        <div class="center">
+            <div class="subf sub-f1">
+                <img th:src="@{/images/logos/full.png}" alt="logo">
+            </div>
+            <div class="subf vertical-nav sub-f2">
+                <h3>Links</h3>
+                <ul>
+                    <li><a th:href="@{/admissions}">Admissions</a></li>
+                    <li><a th:href="@{/library}">Library</a></li>
+                    <li><a th:href="@{/programs}">Programs</a></li>
+                </ul>
+            </div>
+            <div class="subf vertical-nav sub-f3">
+                <h3>Support / FAQ</h3>
+                <ul>
+                    <li><a th:href="@{/terms-policy} + '#how-it-works'">How it Works</a></li>
+                    <li><a th:href="@{/terms-policy} + '#general-terms' ">General Terms</a></li>
+                    <li><a th:href="@{/terms-policy} + '#reporting' ">Reporting</a></li>
+                    <li><a th:href="@{/terms-policy} + '#payments' ">Payments</a></li>
+                </ul>
+            </div>
+            <div class="subf vertical-nav sub-f4" id="contactUs-section">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><a th:href="'mailto:info@studypoint.co.za'">email:info@studypoint.co.za</a></li>
+                    <li><a th:href="'tel:+1234567890'">phone: +27 69 542 7852</a></li>
+                    <li><a th:href="'tel:+1234567891'">phone: +27 65 329 3657</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+   </body>
+</html>
