@@ -3,6 +3,8 @@ COPY . .
 RUN mvn clean package -DskipTests
 
 FROM openjdk:17.0.1-jdk-slim
+
+
 COPY --from=build /target/StudyPointSchoolSystem-0.0.1-SNAPSHOT StudyPointSchoolSystem.jar
 EXPOSE 5113
 ENTRYPOINT ["java", "-jar", "StudyPointSchoolSystem.jar"]

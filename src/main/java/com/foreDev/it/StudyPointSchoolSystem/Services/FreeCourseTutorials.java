@@ -18,7 +18,7 @@ public class FreeCourseTutorials {
 	@Autowired
 	private TutorialFreeVideoRepository tutorialFreeVideoRepository;
 	
-	 private final String STORAGE_DIRECTORY = "C:\\Users\\user\\Desktop\\STORAGE\\Mechanical Engineering\\Boiler Maker Trade\\N2\\Boiler Maker Trade Theory\\free tutorials\\";
+	   private final String STORAGE_DIRECTORY = "C:\\Users\\user\\Desktop\\STORAGE\\Mechanical Engineering\\Boiler Maker Trade\\mechanicalN2\\Boiler Maker Trade Theory\\free tutorials";
 	    
 	   public List<TutorialFreeVideo> fetchVideosFromDatabase() {
 	        // Fetch all videos for a specific course or location
@@ -80,7 +80,7 @@ public class FreeCourseTutorials {
 //	 
 	   
 	    public String getStorageDirectory() {
-	        return "C:\\Users\\user\\Desktop\\STORAGE\\Mechanical Engineering\\Boiler Maker Trade\\N2\\Boiler Maker Trade Theory\\free tutorials";
+	        return "C:\\Users\\user\\Desktop\\STORAGE\\Mechanical Engineering\\Boiler Maker Trade\\mechanicalN2\\Boiler Maker Trade Theory\\free tutorials";
 	    }   
 
 }
