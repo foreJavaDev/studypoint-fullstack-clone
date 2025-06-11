@@ -6,7 +6,11 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
+
 import javax.crypto.SecretKey;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
@@ -16,8 +20,6 @@ import com.foreDev.it.StudyPointSchoolSystem.Repositories.StudentRegRepo;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 @Service
 public class JwtService {
@@ -77,7 +79,9 @@ public class JwtService {
     }
 
     public Student extractStudent(String jwt) {
-        if (!isTokenValid(jwt)) return null;
+        if (!isTokenValid(jwt)) {
+			return null;
+		}
 
         String email = extractUsername(jwt); // JWT subject = email
         return studentRepository.findByEmail(email).orElse(null);

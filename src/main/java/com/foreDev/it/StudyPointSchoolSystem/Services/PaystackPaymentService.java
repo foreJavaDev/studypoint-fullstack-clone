@@ -6,11 +6,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.stereotype.Service;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 
@@ -37,7 +37,7 @@ public class PaystackPaymentService {
     public PaystackPayment initializeTransaction(String courseName, String level,
                                                  BigDecimal amount, String email) throws RestClientException {
         System.out.println("Initializing transaction for email: " + email + ", course: " + courseName + ", level: " + level);
-        
+
         String url = "https://api.paystack.co/transaction/initialize";
 
         HttpHeaders headers = new HttpHeaders();
@@ -52,7 +52,7 @@ public class PaystackPaymentService {
             "courseName", courseName,
             "level", level
         ));
-        
+
 
         HttpEntity<Map<String, Object>> entity = new HttpEntity<>(bodyPayload, headers);
 
@@ -132,9 +132,9 @@ public class PaystackPaymentService {
 
         return updated;
     }
-    
+
     public List<PaystackPayment> getAllStudPayments(){
-    	
+
     	return paymentRepo.findAll();
     }
 
@@ -169,10 +169,10 @@ public class PaystackPaymentService {
 //
 //    private final RestTemplate restTemplate;
 //    private final PaystackPojo paystackPojo;
-//    private final PaymentRepo paymentRepo; 
+//    private final PaymentRepo paymentRepo;
 //    private final JwtServiceCourses jwtService;
 //
-//    public PaystackPaymentService(RestTemplate restTemplate, PaystackPojo paystackPojo, 
+//    public PaystackPaymentService(RestTemplate restTemplate, PaystackPojo paystackPojo,
 //                                PaymentRepo paymentRepo, JwtServiceCourses jwtService) {
 //        this.restTemplate = restTemplate;
 //        this.paystackPojo = paystackPojo;
@@ -180,7 +180,7 @@ public class PaystackPaymentService {
 //        this.jwtService = jwtService;
 //    }
 //
-//    public PaystackPayment initializeTransaction(String courseName, String level, 
+//    public PaystackPayment initializeTransaction(String courseName, String level,
 //                                               BigDecimal amount, String email) throws RestClientException {
 //        String url = "https://api.paystack.co/transaction/initialize";
 //
@@ -231,8 +231,8 @@ public class PaystackPaymentService {
 //
 //        return paymentRepo.save(payment); // Save as pending
 //    }
-//    
-//    
+//
+//
 //    public PaystackPayment verifyTransaction(String paymentReference) throws RestClientException {
 //        String url = "https://api.paystack.co/transaction/verify/" + paymentReference;
 //        HttpHeaders headers = new HttpHeaders();

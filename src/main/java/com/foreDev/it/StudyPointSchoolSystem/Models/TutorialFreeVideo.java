@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.foreDev.it.StudyPointSchoolSystem.Models;
 
@@ -11,18 +11,18 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 /**
- * 
+ *
  */
 
 @Entity
 @Table(name="TutorialFreeVideos")
 public class TutorialFreeVideo {
 
-		
+
 		@Id
 		@GeneratedValue(strategy = GenerationType.IDENTITY)
 		private Long id;
-		
+
 		private String courseName;
 		@Column(nullable= false, unique= true)
 		private String fileName;
@@ -61,7 +61,7 @@ public class TutorialFreeVideo {
 		}
 		public void setAmount(double amount) {
 			// TODO Auto-generated method stub
-			
+
 		}
 		public String getAmount() {
 			return amount;
@@ -69,9 +69,9 @@ public class TutorialFreeVideo {
 		public void setAmount(String amount) {
 			this.amount = amount;
 		}
-		
-		
-		
-		
-		
+
+
+
+
+
 }

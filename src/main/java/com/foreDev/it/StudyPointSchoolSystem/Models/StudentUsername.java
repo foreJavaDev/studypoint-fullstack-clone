@@ -18,17 +18,17 @@ import lombok.Setter;
 @AllArgsConstructor
 @Table(name = "StudentId")
 public class StudentUsername {
-	
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column
 	private Long Id;
-	
+
 	@Column
 	private String username;
 
-	
-	
+
+
 	public Long getId() {
 		return Id;
 	}
@@ -44,9 +44,9 @@ public class StudentUsername {
 	public void setUsername(String username) {
 		this.username = username;
 	}
-	
-	
-	
-	
+
+
+
+
 
 }

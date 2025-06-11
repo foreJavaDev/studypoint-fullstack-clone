@@ -16,14 +16,14 @@ import jakarta.servlet.http.HttpServletResponse;
 @RestController
 @RequestMapping("/uploadTutorial/Mechanical/free")
 public class AdminMechanicalEngineeringFreeTutorialsPostRequests {
-	
+
 	@Autowired
 	FileStorageServiceFreeTutorials fileStorageService;
-	
-	
+
+
 	/* These are the methods for N2 Boiler maker trade */
-	
-	
+
+
 	@PostMapping("/N2/Boiler-Maker-Trade-Theory")
     public void handleMecBMTheory2(@RequestParam MultipartFile file, double amount, Model model, HttpServletResponse httpServlet) {
 		System.out.println("the method has benn called");

@@ -1,8 +1,8 @@
 package com.foreDev.it.StudyPointSchoolSystem.Models;
 
 import java.util.ArrayList;
-
 import java.util.List;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -90,6 +90,6 @@ public class StudentSignUp {
 	public void setConfirmPassword(String confirmPassword) {
 		this.confirmPassword = confirmPassword;
 	}
-	
-	
+
+
 }

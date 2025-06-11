@@ -1,19 +1,19 @@
 /**
- * 
+ *
  */
 package com.foreDev.it.StudyPointSchoolSystem.DTOs;
 
 /**
- * 
+ *
  */
 public class EmailsDTO {
-	
+
 	private String to;
 	private String subject;
 	private String message;
 	private String firstName;
-	
-	
+
+
 	public void setEmailDetails(String email, String firstName, String signUpWithPassword) {
 		this.to = email;
 		this.firstName = firstName;

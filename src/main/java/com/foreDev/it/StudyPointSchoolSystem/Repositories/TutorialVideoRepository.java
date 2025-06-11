@@ -3,6 +3,7 @@ package com.foreDev.it.StudyPointSchoolSystem.Repositories;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -17,20 +18,20 @@ public interface TutorialVideoRepository extends JpaRepository<TutorialVideo, Lo
     Optional<TutorialVideo> findByFileName(String fileName);
     List<TutorialVideo> findByCourseName(String courseName);
     List<TutorialVideo> findByLocation(String location);
-    
+
     // Course-level video access
     List<TutorialVideo> findByCourseNameAndLocation(String courseName, String location);
-    
+
     @Query("SELECT v FROM TutorialVideo v WHERE v.courseName = :courseName AND v.location = :location AND v.fileName = :fileName")
     Optional<TutorialVideo> findByCourseLocationAndFileName(
         @Param("courseName") String courseName,
         @Param("location") String location,
         @Param("fileName") String fileName);
-    
+
     // Course catalog methods
     @Query("SELECT DISTINCT v.courseName FROM TutorialVideo v ORDER BY v.courseName")
     List<String> findAllDistinctCourseNames();
-    
+
     @Query("SELECT DISTINCT v.location FROM TutorialVideo v WHERE v.courseName = :courseName ORDER BY v.location")
     List<String> findDistinctLocationsByCourseName(@Param("courseName") String courseName);
 
@@ -47,10 +48,10 @@ public interface TutorialVideoRepository extends JpaRepository<TutorialVideo, Lo
     List<BigDecimal> findStandardCoursePriceByCourseAndLevel(
         @Param("courseName") String courseName,
         @Param("level") String level); // Use PageRequest.of(0,1) to get one result
-    
+
 //    // Bulk price check
 //    @Query("SELECT DISTINCT v.price FROM TutorialVideo v WHERE v.courseName = :courseName AND v.location = :level")
 //    List<BigDecimal> findAllCoursePricesByCourseAndLevel(
-//        @Param("courseName") String courseName, 
+//        @Param("courseName") String courseName,
 //        @Param("level") String level);
 }

@@ -7,7 +7,7 @@ import com.foreDev.it.StudyPointSchoolSystem.Models.Role;
 
 @Repository
 public interface StudentsRoleRepository extends JpaRepository<Role, Long> {
-	
+
     Role findByName(String name);
 
 

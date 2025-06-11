@@ -1,16 +1,16 @@
 /**
- * 
+ *
  */
 package com.foreDev.it.StudyPointSchoolSystem.DTOs;
 
 
 
 /**
- * 
+ *
  */
 
 public class ShareStoryDTO {
-	
+
     private String story;
     private String from;
     private String to;
@@ -48,5 +48,5 @@ public class ShareStoryDTO {
         this.to = to;
     }
 
-    
+
 }

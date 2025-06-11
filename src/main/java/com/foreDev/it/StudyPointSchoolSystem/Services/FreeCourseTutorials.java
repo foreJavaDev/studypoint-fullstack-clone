@@ -1,7 +1,6 @@
 package com.foreDev.it.StudyPointSchoolSystem.Services;
 
 import java.io.File;
-
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -14,24 +13,24 @@ import com.foreDev.it.StudyPointSchoolSystem.Repositories.TutorialFreeVideoRepos
 
 @Service
 public class FreeCourseTutorials {
-	
+
 	@Autowired
 	private TutorialFreeVideoRepository tutorialFreeVideoRepository;
-	
+
 	   private final String STORAGE_DIRECTORY = "C:\\Users\\user\\Desktop\\STORAGE\\Mechanical Engineering\\Boiler Maker Trade\\mechanicalN2\\Boiler Maker Trade Theory\\free tutorials";
-	    
+
 	   public List<TutorialFreeVideo> fetchVideosFromDatabase() {
 	        // Fetch all videos for a specific course or location
 	        return tutorialFreeVideoRepository.findAll().stream()
 	            .filter(video -> new File(video.getFilePath()).exists()) // Ensure file exists
 	            .collect(Collectors.toList());
 	    }
-	   
-	   
-	   
-//	   
+
+
+
+//
 //	   private static final Logger logger = LoggerFactory.getLogger(FreeCourseTutorials.class);
-//       
+//
 //       public List<TutorialFreeVideo> fetchVideosFromDatabase() {
 //           List<TutorialFreeVideo> videos = tutorialFreeVideoRepository.findAll();
 //           logger.info("Fetched {} videos from database", videos.size());
@@ -45,14 +44,14 @@ public class FreeCourseTutorials {
 //               })
 //               .collect(Collectors.toList());
 //       }
-//       
-       
-       
+//
+
+
 	   public File getVideoFile(String fileName) {
 		   System.out.println(" the method has been reached");
 		    File file = new File(STORAGE_DIRECTORY + File.separator + fileName);
 		    System.out.println("Looking for file at: " + file.getAbsolutePath()); // Debug line
-		    
+
 		    if (!file.exists()) {
 		        System.err.println("File not found: " + file.getAbsolutePath());
 		        System.out.println("file isn't existing");
@@ -64,11 +63,11 @@ public class FreeCourseTutorials {
 		        throw new IllegalArgumentException("Path is not a file: " + fileName);
 		    }
 		    System.out.println("file is returned");
-		    
+
 		    return file;
 		}
-	   
-	   
+
+
 //	    public File getVideoFile(String fileName) {
 //	        File file = new File(STORAGE_DIRECTORY + File.separator + fileName);
 //	        if (file.exists() && file.isFile()) {
@@ -77,10 +76,10 @@ public class FreeCourseTutorials {
 //	            throw new IllegalArgumentException("File not found in storage: " + fileName);
 //	        }
 //	    }
-//	 
-	   
+//
+
 	    public String getStorageDirectory() {
 	        return "C:\\Users\\user\\Desktop\\STORAGE\\Mechanical Engineering\\Boiler Maker Trade\\mechanicalN2\\Boiler Maker Trade Theory\\free tutorials";
-	    }   
+	    }
 
 }

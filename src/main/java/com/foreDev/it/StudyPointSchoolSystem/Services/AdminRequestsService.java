@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.foreDev.it.StudyPointSchoolSystem.Services;
 
@@ -15,19 +15,19 @@ import com.foreDev.it.StudyPointSchoolSystem.Repositories.PaymentRepo;
 import com.foreDev.it.StudyPointSchoolSystem.Repositories.StudentRegRepo;
 
 /**
- * 
+ *
  */
 
 
 @Service
 public class AdminRequestsService {
-	
+
 	@Autowired
 	StudentRegRepo studentRegRepo;
-	
+
 	@Autowired
 	PaymentRepo paymentRepo;
-	
+
 	public List<Student> findAllStudyPointStudents() {
 		// TODO Auto-generated method stub
 		return studentRegRepo.findAll();
@@ -41,10 +41,10 @@ public class AdminRequestsService {
 
 	public Optional<List<PaystackPayment>> getStudentPaymentsByEmal(String email) {
 		// TODO Auto-generated method stub
-		
+
 		Optional<List<PaystackPayment>> obj = paymentRepo.findByEmail(email);
 		return obj;
 
 	}
-	
+
 }

@@ -1,10 +1,9 @@
 /**
- * 
+ *
  */
 package com.foreDev.it.StudyPointSchoolSystem.Models;
 
 import java.math.BigDecimal;
-
 import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
@@ -15,17 +14,17 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 /**
- * 
+ *
  */
 
 @Entity
 @Table(name = "PaymentDetails")
 public class PaystackPayment {
-	
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	
+
 	private String email;
 	private BigDecimal amount;
 	private String courseName;
@@ -38,7 +37,7 @@ public class PaystackPayment {
 	private String paymentUrl;  //The URL where the user is redirected to complete the payment. This URL is provided by Paystack in the response when a payment transaction is initialized.
 	private LocalDateTime createdAt;
 	private LocalDateTime updatedAt;
-	
+
 //	@ManyToMany(fetch = FetchType.EAGER, cascade=CascadeType.PERSIST)
 //	@JoinTable(
 //			name= "PaymentDetails_TutorialVideo",
@@ -46,8 +45,8 @@ public class PaystackPayment {
 //			inverseJoinColumns = @JoinColumn(name= "Video_Id", referencedColumnName= "ID"))
 //	private List<TutorialVideo> tutorialVideo = new ArrayList<>();
 
-	
-	
+
+
 	public Long getId() {
 		return id;
 	}
@@ -80,7 +79,7 @@ public class PaystackPayment {
 		this.amount = amount;
 	}
 
-	
+
 	public String getCourseName() {
 		return courseName;
 	}
@@ -137,7 +136,7 @@ public class PaystackPayment {
 		this.courseFolderPath = courseFolderPath;
 	}
 
-	
+
 //	public List<TutorialVideo> getTutorialVideo() {
 //		return tutorialVideo;
 //	}

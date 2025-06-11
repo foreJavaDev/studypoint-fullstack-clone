@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.foreDev.it.StudyPointSchoolSystem.Repositories;
 
@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 import com.foreDev.it.StudyPointSchoolSystem.Models.TutorialFreeVideo;
 
 /**
- * 
+ *
  */
 
 @Repository

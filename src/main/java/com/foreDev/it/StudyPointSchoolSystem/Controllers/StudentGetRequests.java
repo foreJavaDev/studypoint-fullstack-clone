@@ -1,17 +1,13 @@
 package com.foreDev.it.StudyPointSchoolSystem.Controllers;
 
 import java.io.File;
-import java.io.FileInputStream;
-import java.net.URLDecoder;
+import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 
-import org.springframework.core.io.FileSystemResource;
-import org.springframework.core.io.InputStreamResource;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 import org.springframework.http.HttpHeaders;
@@ -29,6 +25,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
 import com.foreDev.it.StudyPointSchoolSystem.DTOs.ShareStoryDTO;
 import com.foreDev.it.StudyPointSchoolSystem.Models.PaystackPayment;
 import com.foreDev.it.StudyPointSchoolSystem.Models.TutorialFreeVideo;
@@ -41,7 +38,6 @@ import com.foreDev.it.StudyPointSchoolSystem.Services.PaystackPaymentService;
 import com.foreDev.it.StudyPointSchoolSystem.Services.StudentShareStory;
 
 import jakarta.servlet.http.HttpServletResponse;
-import java.io.IOException;
 
 @Controller
 @RequestMapping("/student")
@@ -98,8 +94,8 @@ public class StudentGetRequests {
             redirectAttributes.addFlashAttribute("message", "Please complete payment to access this course");
             return createPaymentRedirectUrl(course, level);
         }
-        
-        
+
+
         List<TutorialVideo> videos = courseTutorials.fetchVideosByCourseAndFolder(course, level);
         model.addAttribute("videos", videos);
         model.addAttribute("courseName", course);
@@ -140,7 +136,7 @@ public class StudentGetRequests {
             return "Error";
         }
     }
-    
+
 //    @GetMapping("/video/stream/{fileName}")
 //    public ResponseEntity<Resource> streamVideo(@PathVariable String fileName) {
 //        System.out.println("The controller got hit for file: " + fileName);
@@ -172,8 +168,8 @@ public class StudentGetRequests {
 //            return ResponseEntity.internalServerError().build();
 //        }
 //    }
-    
-    
+
+
     @GetMapping("/video/stream/{fileName}")
     public ResponseEntity<Resource> streamVideo(@PathVariable String fileName) {
         try {
@@ -192,35 +188,35 @@ public class StudentGetRequests {
         }
     }
 
-    
-    
+
+
     @GetMapping("/stream/paid/video")
     public ResponseEntity<?> streamPaidVideo(
         @RequestParam String fileName,
         @RequestParam String courseName,
         @RequestParam String level) {
-        
+
         System.out.println("=== STREAM VIDEO DEBUG ===");
         System.out.println("Raw Parameters:");
         System.out.println("  fileName: '" + fileName + "'");
         System.out.println("  courseName: '" + courseName + "'");
         System.out.println("  level: '" + level + "'");
         System.out.println();
-        
+
         try {
             // Get the storage directory path
             String storageDirectory = courseTutorials.getStorageDirectory(courseName, level);
             System.out.println("Storage Directory: '" + storageDirectory + "'");
-            
+
             // Construct full file path
             Path videoPath = Path.of(storageDirectory, fileName);
             System.out.println("Full Video Path: '" + videoPath.toString() + "'");
-            
+
             // Check if directory exists
             File dir = new File(storageDirectory);
             System.out.println("Directory exists: " + dir.exists());
             System.out.println("Directory is directory: " + dir.isDirectory());
-            
+
             if (dir.exists() && dir.isDirectory()) {
                 System.out.println("Directory contents:");
                 File[] files = dir.listFiles();
@@ -232,21 +228,21 @@ public class StudentGetRequests {
                     System.out.println("  Directory is empty or cannot be read");
                 }
             }
-            
+
             // Try to create resource
             Resource resource = new UrlResource(videoPath.toUri());
             System.out.println("Resource created: " + resource.getFilename());
             System.out.println("Resource exists: " + resource.exists());
             System.out.println("Resource is readable: " + resource.isReadable());
-            
+
             if (!resource.exists()) {
                 System.out.println("ERROR: Resource does not exist!");
                 System.out.println("Expected path: " + videoPath.toString());
-                
+
                 // Try alternative file name matching
                 if (dir.exists()) {
                     System.out.println("Searching for similar files...");
-                    File[] similarFiles = dir.listFiles((d, name) -> 
+                    File[] similarFiles = dir.listFiles((d, name) ->
                         name.toLowerCase().contains(fileName.toLowerCase().substring(0, Math.min(10, fileName.length())))
                     );
                     if (similarFiles != null && similarFiles.length > 0) {
@@ -256,25 +252,25 @@ public class StudentGetRequests {
                         }
                     }
                 }
-                
-                throw new ResponseStatusException(HttpStatus.NOT_FOUND, 
+
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND,
                     "Video not found at path: " + videoPath.toString());
             }
 
             System.out.println("SUCCESS: File found, streaming...");
-            
+
             return ResponseEntity.ok()
                     .contentType(MediaType.parseMediaType("video/mp4"))
                     .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + resource.getFilename() + "\"")
                     .body(resource);
-                    
+
         } catch (Exception e) {
             System.out.println("EXCEPTION occurred:");
             System.out.println("  Exception type: " + e.getClass().getSimpleName());
             System.out.println("  Exception message: " + e.getMessage());
             e.printStackTrace();
-            
-            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, 
+
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
                 "Error streaming video: " + e.getMessage(), e);
         }
     }
@@ -283,15 +279,15 @@ public class StudentGetRequests {
 //        @RequestParam String fileName,
 //        @RequestParam String courseName,
 //        @RequestParam String level) {
-//        
+//
 //    	System.out.println("the url has been reached with metadata="+fileName+"courseName="+courseName+"foulderPath="+level);
 //        try {
 //            Path videoPath = Path.of(courseTutorials.getStorageDirectory(courseName, level), fileName);
 //            Resource resource = new UrlResource(videoPath.toUri());
-//            
+//
 //        	System.out.println("try statement has been reached with metadata="+fileName+"courseName="+courseName+"foulderPath="+level);
 //
-//            
+//
 //            if (!resource.exists()) {
 //            	System.out.println("if statement has been reached with metadata="+fileName+"courseName="+courseName+"foulderPath="+level);
 //
@@ -306,23 +302,23 @@ public class StudentGetRequests {
 //            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Error streaming video", e);
 //        }
 //    }
-    
+
 //    @GetMapping("/stream/paid/video/{fileName}")
 //    public ResponseEntity<?> streamPaidVideo(
 //        @PathVariable String fileName,
 //        @RequestParam String courseName,
 //        @RequestParam String level) {
-//        
+//
 //        try {
 //            // Decode the filename first
 //            String decodedFileName = URLDecoder.decode(fileName, StandardCharsets.UTF_8.name());
-//            
+//
 //            // Get the storage directory
 //            String storageDir = courseTutorials.getStorageDirectory(courseName, level);
 //            Path videoPath = Path.of(storageDir, decodedFileName);
-//            
+//
 //            Resource resource = new UrlResource(videoPath.toUri());
-//            
+//
 //            if (!resource.exists()) {
 //                return ResponseEntity.notFound().build();
 //            }
@@ -335,7 +331,7 @@ public class StudentGetRequests {
 //
 //            return ResponseEntity.ok()
 //                    .contentType(MediaType.parseMediaType(contentType))
-//                    .header(HttpHeaders.CONTENT_DISPOSITION, 
+//                    .header(HttpHeaders.CONTENT_DISPOSITION,
 //                           "inline; filename=\"" + resource.getFilename() + "\"")
 //                    .body(resource);
 //        } catch (Exception e) {
@@ -344,11 +340,11 @@ public class StudentGetRequests {
 //                   .body("Error streaming video: " + e.getMessage());
 //        }
 //    }
-//    
-    
-    
-    
-    
+//
+
+
+
+
 }
 
 

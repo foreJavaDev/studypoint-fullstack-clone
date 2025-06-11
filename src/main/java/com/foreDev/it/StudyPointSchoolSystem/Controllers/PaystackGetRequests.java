@@ -1,20 +1,22 @@
 package com.foreDev.it.StudyPointSchoolSystem.Controllers;
 
-import com.foreDev.it.StudyPointSchoolSystem.Models.PaystackPayment;
-import com.foreDev.it.StudyPointSchoolSystem.Models.TutorialVideo;
-import com.foreDev.it.StudyPointSchoolSystem.Repositories.TutorialVideoRepository;
-import com.foreDev.it.StudyPointSchoolSystem.Services.PaystackPaymentService;
-import jakarta.servlet.http.Cookie;
-import jakarta.servlet.http.HttpServletResponse;
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
+import java.util.List;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import java.io.UnsupportedEncodingException;
-import java.net.URLEncoder;
-import java.util.List;
+import com.foreDev.it.StudyPointSchoolSystem.Models.PaystackPayment;
+import com.foreDev.it.StudyPointSchoolSystem.Models.TutorialVideo;
+import com.foreDev.it.StudyPointSchoolSystem.Repositories.TutorialVideoRepository;
+import com.foreDev.it.StudyPointSchoolSystem.Services.PaystackPaymentService;
+
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletResponse;
 
 @Controller
 public class PaystackGetRequests {
@@ -27,7 +29,7 @@ public class PaystackGetRequests {
         this.paystackPaymentService = paystackPaymentService;
         this.tutorialVideoRepository = tutorialVideoRepository;
     }
-    
+
     @GetMapping({"/verify-payment/{paymentReference}", "/verify-payment"})
     public String verifyPayment(
             @PathVariable(required = false) String paymentReference,

@@ -1,9 +1,10 @@
 /**
- * 
+ *
  */
 package com.foreDev.it.StudyPointSchoolSystem.Models;
 
 import java.util.List;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -17,7 +18,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * 
+ *
  */
 
 @Getter
@@ -27,7 +28,7 @@ import lombok.Setter;
 @Entity
 @Table(name = "roles")
 public class Role {
-	
+
 	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -37,9 +38,9 @@ public class Role {
 
     @ManyToMany(mappedBy="roles")
     private List<StudentSignUp> usersSignedUp;
-    
-    
-    
+
+
+
 
 	public Long getId() {
 		return id;
@@ -67,8 +68,8 @@ public class Role {
 
 
 
-    
-    
-    
-	
+
+
+
+
 }

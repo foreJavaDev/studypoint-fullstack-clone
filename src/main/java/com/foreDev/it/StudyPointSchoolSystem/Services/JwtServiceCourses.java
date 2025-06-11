@@ -1,30 +1,32 @@
 /**
- * 
+ *
  */
 package com.foreDev.it.StudyPointSchoolSystem.Services;
 
-import java.util.Date;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.stereotype.Service;
-
-import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.security.Keys;
-import io.jsonwebtoken.Claims;
-import javax.crypto.SecretKey;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.concurrent.TimeUnit;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Base64;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.TimeUnit;
+
+import javax.crypto.SecretKey;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Service;
+
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
 
 
 
 @Service
 public class JwtServiceCourses {
-    
+
     private static final Logger logger = LoggerFactory.getLogger(JwtServiceCourses.class);
     private static final String SECRET = "81B10AACF5C452FFD4B3855082A4CE98A437CD0317AED6276E74F63D81375A311E40137441F44B5FAD9163BB71F6901635981D6B3687C1269B7AE96382DBB782";
 //    private static final long ACCESS_VALIDITY = TimeUnit.DAYS.toMillis(30); // 30 days for course access
@@ -38,7 +40,7 @@ public class JwtServiceCourses {
         claims.put("courseName", courseName);
         claims.put("courseFolder", courseFolderPath);
         claims.put("tokenType", "course_access");
-        
+
         return buildToken(claims, email, ACCESS_VALIDITY);
     }
 
@@ -50,7 +52,7 @@ public class JwtServiceCourses {
         claims.put("courseFolder", courseFolderPath);
         claims.put("amount", amount);
         claims.put("tokenType", "payment");
-        
+
         return buildToken(claims, email, PAYMENT_VALIDITY);
     }
 
@@ -59,7 +61,7 @@ public class JwtServiceCourses {
         Map<String, Object> claims = new HashMap<>();
         claims.put("iss", "CnL-Tronics.secure.foreDev.it.com");
         claims.put("tokenType", "authentication");
-        
+
         return buildToken(claims, userDetails.getUsername(), ACCESS_VALIDITY);
     }
 
@@ -98,9 +100,9 @@ public class JwtServiceCourses {
 
     private boolean isValidTokenType(Claims claims) {
         String tokenType = claims.get("tokenType", String.class);
-        return tokenType != null && 
-              (tokenType.equals("course_access") || 
-               tokenType.equals("payment") || 
+        return tokenType != null &&
+              (tokenType.equals("course_access") ||
+               tokenType.equals("payment") ||
                tokenType.equals("authentication"));
     }
 
@@ -128,13 +130,17 @@ public class JwtServiceCourses {
 
     // New security verification methods
     public boolean tokenMatchesCourse(String token, String expectedCourse, String expectedLevel) {
-        if (!isTokenValid(token)) return false;
-        return expectedCourse.equals(extractCourseName(token)) && 
+        if (!isTokenValid(token)) {
+			return false;
+		}
+        return expectedCourse.equals(extractCourseName(token)) &&
                expectedLevel.equals(extractCourseFolder(token));
     }
 
     public boolean isPaymentTokenValid(String token, String expectedCourse, String expectedLevel) {
-        if (!isTokenValid(token)) return false;
+        if (!isTokenValid(token)) {
+			return false;
+		}
         return "payment".equals(extractTokenType(token)) &&
                expectedCourse.equals(extractCourseName(token)) &&
                expectedLevel.equals(extractCourseFolder(token));

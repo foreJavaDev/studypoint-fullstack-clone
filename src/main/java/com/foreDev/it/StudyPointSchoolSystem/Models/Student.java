@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.foreDev.it.StudyPointSchoolSystem.Models;
 
@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * 
+ *
  */
 
 @Getter
@@ -25,7 +25,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @Entity
 public class Student {
-	
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(unique = true)
@@ -46,8 +46,8 @@ public class Student {
 	private String username;
 	@Column
 	private String homeAddress;
-	
-	
+
+
 	public Long getId() {
 		return id;
 	}
@@ -102,6 +102,6 @@ public class Student {
 	public void setUsername(String username) {
 		this.username = username;
 	}
-	
+
 
 }

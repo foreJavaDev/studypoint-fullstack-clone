@@ -1,10 +1,10 @@
 /**
- * 
+ *
  */
 package com.foreDev.it.StudyPointSchoolSystem.Pojos;
 
 /**
- * 
+ *
  */
 
 public class ShareStoryForm {

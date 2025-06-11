@@ -1,13 +1,15 @@
 /**
- * 
+ *
  */
 package com.foreDev.it.StudyPointSchoolSystem.Services;
 import java.util.Arrays;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
 import com.foreDev.it.StudyPointSchoolSystem.Models.Role;
 import com.foreDev.it.StudyPointSchoolSystem.Models.StudentSignUp;
 import com.foreDev.it.StudyPointSchoolSystem.Repositories.StudentRegRepo;
@@ -78,7 +80,7 @@ public class StudentsSignUpService {
         studentSignUp.setRoles(Arrays.asList(role));
 
         // Save student signup
-        
+
         StudentSignUp savedUser = studentsSignUpRepo.save(studentSignUp);
         System.out.println("Saved user ID: " + savedUser.getId());
 

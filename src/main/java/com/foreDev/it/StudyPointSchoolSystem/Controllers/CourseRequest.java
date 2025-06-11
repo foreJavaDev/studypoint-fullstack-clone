@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.foreDev.it.StudyPointSchoolSystem.Controllers;
 
@@ -23,13 +23,13 @@ public class CourseRequest {
 //            @CookieValue(value = "accessToken", required = false) String token,
 //            Model model,
 //            RedirectAttributes redirectAttributes) {
-//        
+//
 //        // Validate token exists and is valid
 //        if (!isValidToken(token, course, level)) {
 //            redirectAttributes.addFlashAttribute("message", "Please complete payment to access this course");
 //            return createPaymentRedirectUrl(course, level);
 //        }
-//        
+//
 //        // Fetch videos for this course
 //        List<TutorialVideo> videos = courseTutorials.fetchVideosByCourseAndFolder(course, level);
 //        model.addAttribute("videos", videos);
@@ -44,7 +44,7 @@ public class CourseRequest {
 //            @PathVariable String fileName,
 //            @CookieValue(value = "accessToken", required = false) String token,
 //            RedirectAttributes redirectAttributes) {
-//        
+//
 //        // Validate token exists
 //        if (token == null || !jwtService.isTokenValid(token)) {
 //            redirectAttributes.addFlashAttribute("message", "Please complete payment to access this video");
@@ -52,11 +52,11 @@ public class CourseRequest {
 //                    .location(URI.create(createPaymentRedirectUrl(fileName)))
 //                    .build();
 //        }
-//        
+//
 //        // Get course info from token
 //        String courseName = jwtService.extractCourseName(token);
 //        String courseFolder = jwtService.extractCourseFolder(token);
-//        
+//
 //        // Additional security check
 //        if (!courseTutorials.isVideoInCourseFolder(fileName, courseFolder)) {
 //            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Access denied to this video");
@@ -70,12 +70,12 @@ public class CourseRequest {
 //        if (token == null || !jwtService.isTokenValid(token)) {
 //            return false;
 //        }
-//        return expectedCourse.equals(jwtService.extractCourseName(token)) && 
+//        return expectedCourse.equals(jwtService.extractCourseName(token)) &&
 //               expectedLevel.equals(jwtService.extractCourseFolder(token));
 //    }
 //
 //    private String createPaymentRedirectUrl(String course, String level) {
-//        return "/payment-required?course=" + URLEncoder.encode(course, StandardCharsets.UTF_8) 
+//        return "/payment-required?course=" + URLEncoder.encode(course, StandardCharsets.UTF_8)
 //               + "&level=" + URLEncoder.encode(level, StandardCharsets.UTF_8);
 //    }
 //
@@ -87,7 +87,7 @@ public class CourseRequest {
 //        try {
 //            Path videoPath = Path.of(courseTutorials.getStorageDirectory(courseName, folderPath), fileName);
 //            Resource resource = new UrlResource(videoPath.toUri());
-//            
+//
 //            if (!resource.exists()) {
 //                throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Video not found");
 //            }
@@ -106,7 +106,7 @@ public class CourseRequest {
 //            @RequestParam String course,
 //            @RequestParam String level,
 //            Model model) {
-//        
+//
 //        try {
 //            model.addAttribute("courseName", course);
 //            model.addAttribute("level", level);
@@ -128,7 +128,7 @@ public class CourseRequest {
 //
 //    @Autowired
 //    private CourseTutorials courseTutorials;
-//    
+//
 //    @Autowired
 //    private JwtServiceCourses jwtService;
 //
@@ -137,16 +137,16 @@ public class CourseRequest {
 //            @CookieValue(value = "accessToken", required = false) String token,
 //            Model model,
 //            RedirectAttributes redirectAttributes) {
-//        
+//
 //        // Validate token
 //        if (token == null || !jwtService.isTokenValid(token)) {
 //            redirectAttributes.addFlashAttribute("message", "Please complete payment to access this course");
 //            return "redirect:/payment-required?course=BoilerMakerTrade";
 //        }
-//        
+//
 //        // Get course folder from token
 //        String courseFolder = jwtService.extractCourseFolder(token);
-//        
+//
 //        // Fetch videos for this course
 //        List<TutorialVideo> videos = courseTutorials.fetchVideosByCourseAndFolder("BoilerMakerTrade", courseFolder);
 //        model.addAttribute("videos", videos);
@@ -159,7 +159,7 @@ public class CourseRequest {
 //            @PathVariable String fileName,
 //            @CookieValue(value = "accessToken", required = false) String token,
 //            RedirectAttributes redirectAttributes) {
-//        
+//
 //        // Validate token
 //        if (token == null || !jwtService.isTokenValid(token)) {
 //            redirectAttributes.addFlashAttribute("message", "Please complete payment to access this video");
@@ -168,7 +168,7 @@ public class CourseRequest {
 //                    .location(URI.create("/payment-required?fileName=" + encodedFileName))
 //                    .build();
 //        }
-//        
+//
 //        // Verify the video belongs to the paid course
 //        String courseFolder = jwtService.extractCourseFolder(token);
 //        if (!courseTutorials.isVideoInCourseFolder(fileName, courseFolder)) {
@@ -179,11 +179,11 @@ public class CourseRequest {
 //        try {
 //            // Get course name from token or video metadata
 //            String courseName = jwtService.extractCourseName(token); // Add this method to JwtService
-//            
+//
 //            // Use the updated getStorageDirectory with parameters
 //            Path videoPath = Path.of(courseTutorials.getStorageDirectory(courseName, courseFolder), fileName);
 //            Resource resource = new UrlResource(videoPath.toUri());
-//            
+//
 //            if (!resource.exists()) {
 //                throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Video not found");
 //            }
@@ -220,12 +220,12 @@ public class CourseRequest {
 ////        model.addAttribute("videos", videos);
 ////        return "BoilerMakerTradeN2"; // Thymeleaf template name
 ////    }
-//    
+//
 //    @GetMapping("/BoilerMakerTrade/tutorials")
 //    public String getFullCourseDetails(Model model) {
 //        // Fetch all videos and their prices
 //        List<TutorialVideo> videos = courseTutorials.fetchVideosFromDatabase();
-//        
+//
 ////        // Calculate the total price of the course
 ////        double totalCoursePrice = courseTutorials.calculateTotalCoursePrice(videos);
 ////
@@ -240,12 +240,12 @@ public class CourseRequest {
 //        return "BoilerMakerTradeN2"; // Thymeleaf template for the full course
 //    }
 //
-//    
+//
 //    @GetMapping("/video/stream/{fileName}")
 //    public ResponseEntity<?> streamVideo(
-//            @PathVariable String fileName, 
+//            @PathVariable String fileName,
 //            RedirectAttributes redirectAttributes) {
-//        
+//
 //        // Check if the video is paid for before streaming
 //    	System.out.println("filename is " + fileName + "and payment reference = ");
 //        boolean videoOptional = courseTutorials.getFileIfPaid(fileName);
@@ -283,14 +283,14 @@ public class CourseRequest {
 //            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Video not found", e);
 //        }
 //    }
-//    
-//    
+//
+//
 ////    @GetMapping("/video/stream/{fileName}")
 ////    public ResponseEntity<?> streamVideo(
-////            @PathVariable String fileName, 
+////            @PathVariable String fileName,
 ////            @RequestParam(required = false) String paymentReference,
 ////            RedirectAttributes redirectAttributes) {
-////        
+////
 ////        // Check if the video is paid for before streaming
 ////    	System.out.println("filename is " + fileName + "and payment reference = ");
 ////        Optional<TutorialVideo> videoOptional = courseTutorials.getFileIfPaid(fileName, paymentReference);
@@ -328,7 +328,7 @@ public class CourseRequest {
 ////            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Video not found", e);
 ////        }
 ////    }
-//    
+//
 //    @GetMapping("/payment")
 //    public String paymentPage(@RequestParam String fileName, Model model) {
 //        model.addAttribute("fileName", fileName);
