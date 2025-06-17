@@ -137,37 +137,6 @@ public class StudentGetRequests {
         }
     }
 
-//    @GetMapping("/video/stream/{fileName}")
-//    public ResponseEntity<Resource> streamVideo(@PathVariable String fileName) {
-//        System.out.println("The controller got hit for file: " + fileName);
-//
-//        try {
-//            File videoFile = freeCourseTutorials.getVideoFile(fileName);
-//            System.out.println("Resolved video file path: " + videoFile.getAbsolutePath());
-//
-//            if (!videoFile.exists()) {
-//                System.out.println("Video not found: " + fileName);
-//                return ResponseEntity.notFound().build();
-//            }
-//
-//            FileInputStream inputStream = new FileInputStream(videoFile);
-//            InputStreamResource resource = new InputStreamResource(inputStream);
-//
-//            HttpHeaders headers = new HttpHeaders();
-//            headers.add(HttpHeaders.CONTENT_DISPOSITION, "inline;filename=" + fileName);
-//            headers.add(HttpHeaders.CONTENT_TYPE, "video/mp4");
-//            headers.setContentLength(videoFile.length());
-//
-//            return ResponseEntity.ok()
-//                    .headers(headers)
-//                    .body(resource);
-//
-//        } catch (Exception e) {
-//            System.out.println("Error streaming video: " + e.getMessage());
-//            e.printStackTrace();
-//            return ResponseEntity.internalServerError().build();
-//        }
-//    }
 
 
     @GetMapping("/video/stream/{fileName}")
